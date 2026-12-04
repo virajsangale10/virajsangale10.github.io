@@ -22,7 +22,7 @@ const WALLPAPERS = [
 ];
 
 const APPS = {
-  files:    { title: 'Files', icon: 'files', width: 840, height: 530, custom: true, minWidth: 480, render: renderFiles },
+  files:    { title: 'Files', icon: 'files', width: 900, height: 600, custom: true, minWidth: 480, render: renderFiles },
   about:    { title: 'About Me', icon: 'about', width: 340, height: 500, resizable: false, render: renderAbout },
   notes:    { title: 'Notes', icon: 'notes', width: 780, height: 500, custom: true, minWidth: 460, render: renderNotes },
   terminal: { title: 'Terminal', icon: 'terminal', width: 680, height: 430, cls: 'terminal-win', render: renderTerminal },
@@ -94,19 +94,37 @@ function renderFiles(body, win, args) {
   }
 
   function projectHTML(p) {
-    return `<div class="proj">
-      <div class="proj-hero" style="--c:${esc(p.color || '#5b7cff')}">${p.image ? `<img src="${esc(p.image)}" alt="">` : `<div class="proj-mono">${esc(p.name.slice(0, 1))}</div>`}</div>
-      <div class="proj-head">
-        <div><h1>${esc(p.name)}</h1><div class="muted">${esc(p.tagline)}</div></div>
-        <div class="proj-actions">
-          ${p.code ? `<a class="btn" href="${esc(p.code)}" target="_blank" rel="noopener">${G.code} Source</a>` : ''}
-          ${p.live ? `<a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener">${G.link} Live</a>` : ''}
-        </div>
+    const btn = (href, icon, label, cls) => `<a class="pl-btn ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${icon}<span><b>${label}</b><small>${esc(shortUrl(href))}</small></span></a>`;
+    return `<div class="pl-bar">
+        ${p.live ? btn(p.live, G.link, 'Open live demo', 'demo') : ''}
+        ${p.code ? btn(p.code, G.code, 'GitHub repo', 'repo') : ''}
+        ${p.live || p.code ? '' : '<div class="pl-note">Company products: no public demo or code to share.</div>'}
       </div>
-      <div class="chips">${(p.stack || []).map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>
-      <h3>Overview</h3><p>${esc(p.description)}</p>
-      ${p.features?.length ? `<h3>Highlights</h3><ul>${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
-    </div>`;
+      <div class="rd"><div class="rd-head">${G.doc} README.md</div><div class="rd-body md"><p class="muted">Loading…</p></div></div>`;
+  }
+
+  async function loadReadme(p) {
+    const box = content.querySelector('.rd-body');
+    const ctx = { repo: p.code };
+    const show = md => { box.innerHTML = Markdown.render(md, ctx); };
+    let local = '';
+    try {
+      const r = await fetch(p.readme);
+      if (!r.ok) throw new Error(r.status);
+      local = await r.text();
+      if (!box.isConnected) return;
+      show(local);
+    } catch (err) {
+      if (box.isConnected) box.innerHTML = `<p>The README couldn't load.${p.code ? ` <a href="${esc(p.code)}#readme" target="_blank" rel="noopener">Read it on GitHub</a>.` : ''}</p>`;
+    }
+    if (!p.code) return;
+    // Use GitHub's version if it is newer and the visitor hasn't started scrolling
+    try {
+      const r = await fetch(p.code.replace('https://github.com/', 'https://raw.githubusercontent.com/') + '/main/README.md');
+      const md = r.ok ? await r.text() : '';
+      const same = md.replace(/\r/g, '') === local.replace(/\r/g, '');
+      if (md && !same && box.isConnected && content.scrollTop < 10) show(md);
+    } catch (err) { /* offline or blocked: keep the saved copy */ }
   }
 
   function skillsHTML(q) {
@@ -155,6 +173,8 @@ function renderFiles(body, win, args) {
     let status;
     if (proj) {
       content.innerHTML = projectHTML(proj);
+      content.style.padding = '0';
+      loadReadme(proj);
       status = `<span class="crumb">${G.folder} Projects</span> › <span class="crumb">${G.folder} ${esc(proj.name)}</span>`;
     } else if (cur === 'skills') {
       content.innerHTML = skillsHTML(q);
@@ -171,8 +191,8 @@ function renderFiles(body, win, args) {
   }
 
   body.querySelector('.sidebar').addEventListener('click', e => { const s = e.target.closest('.sb-item'); if (s) go(s.dataset.loc); });
-  $q('.back').onclick = () => { if (hi > 0) { hi--; cur = hist[hi]; draw(); } };
-  $q('.fwd').onclick = () => { if (hi < hist.length - 1) { hi++; cur = hist[hi]; draw(); } };
+  $q('.back').onclick = () => { if (hi > 0) { hi--; cur = hist[hi]; draw(); content.scrollTop = 0; } };
+  $q('.fwd').onclick = () => { if (hi < hist.length - 1) { hi++; cur = hist[hi]; draw(); content.scrollTop = 0; } };
   $q('.seg').onclick = e => { const b = e.target.closest('button'); if (b) { view = b.dataset.view; draw(); } };
   $q('.tb-search').oninput = draw;
   content.addEventListener('click', e => {
@@ -406,30 +426,35 @@ function renderContact(body) {
    Resume
    ============================================================ */
 const RESUME_CSS = `
-.page{width:calc(620px*var(--z,1));min-height:calc(877px*var(--z,1));font-size:calc(10.5px*var(--z,1));background:#fff;color:#1d1d1f;padding:3.4em 3.8em;
-  box-shadow:0 2px 14px rgba(0,0,0,.2);font-family:Inter,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5;user-select:text;flex-shrink:0}
-.page h1{font-size:2.5em;letter-spacing:-.03em;line-height:1.1}
-.page .r-title{font-size:1.2em;color:#555;margin-top:.2em}
-.page .r-contact{display:flex;flex-wrap:wrap;gap:.3em 1.4em;margin-top:.8em;color:#444;font-size:.95em}
-.page h2{font-size:.92em;text-transform:uppercase;letter-spacing:.12em;color:#0a7aff;margin:1.8em 0 .6em;padding-bottom:.35em;border-bottom:1px solid #e5e5ea}
-.page .r-item{margin-bottom:.9em}
+.page{width:calc(620px*var(--z,1));min-height:calc(877px*var(--z,1));font-size:calc(9.1px*var(--z,1));background:#fff;color:#111;padding:2.8em 4.4em;
+  box-shadow:0 2px 14px rgba(0,0,0,.2);font-family:Arial,Helvetica,sans-serif;line-height:1.3;user-select:text;-webkit-user-select:text;flex-shrink:0}
+.page *{margin:0;padding:0;box-sizing:border-box}
+.page h1{font-size:2.3em;text-align:center;text-transform:uppercase;line-height:1.15;color:#000}
+.page .r-title{font-size:1.15em;font-weight:700;text-align:center;margin-top:.2em}
+.page .r-contact{text-align:center;margin-top:.35em}
+.page a{color:inherit;text-decoration:none}
+.page h2{font-size:1.1em;text-transform:uppercase;letter-spacing:.03em;color:#000;margin:.8em 0 .4em;padding-bottom:.15em;border-bottom:1.5px solid #111}
+.page .r-item{margin-bottom:.35em}
 .page .r-row{display:flex;justify-content:space-between;gap:1em}
-.page .r-row b{font-size:1.06em}
-.page .r-sub{color:#666}
-.page ul{padding-left:1.3em;margin-top:.25em}
-.page .r-skills{display:grid;grid-template-columns:8em 1fr;gap:.35em 1em}
-@media print{@page{margin:0}body{margin:0}.page{box-shadow:none;width:auto;min-height:0;--z:1.3}}`;
+.page .r-row span{font-weight:700;white-space:nowrap}
+.page .r-role{font-weight:700;font-style:italic}
+.page ul{padding-left:1.5em;margin-top:.1em}
+.page li{margin-bottom:.1em}
+@media print{@page{size:A4;margin:0}body{margin:0}.page{box-shadow:none;width:210mm;min-height:0;--z:1.28;box-sizing:border-box}}`;
 document.head.insertAdjacentHTML('beforeend', `<style>${RESUME_CSS}</style>`);
 
 function resumeHTML() {
-  const contact = [P.location, P.email, shortUrl(P.links.github), shortUrl(P.links.linkedin)].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
-  return `<h1>${esc(P.name)}</h1><div class="r-title">${esc(P.title)}</div><div class="r-contact">${contact}</div>
-    <h2>Summary</h2><p>${esc(P.bio)}</p>
-    <h2>Experience</h2>${P.experience.map(e => `<div class="r-item"><div class="r-row"><b>${esc(e.role)} · ${esc(e.org)}</b><span class="r-sub">${esc(e.period)}</span></div><ul>${(e.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}
-    <h2>Projects</h2>${P.projects.map(p => `<div class="r-item"><div class="r-row"><b>${esc(p.name)}</b><span class="r-sub">${esc((p.stack || []).join(', '))}</span></div><div>${esc(p.tagline)}</div></div>`).join('')}
-    ${P.leadership?.length ? `<h2>Leadership</h2>${P.leadership.map(e => `<div class="r-item"><div class="r-row"><b>${esc(e.org)}</b><span class="r-sub">${esc(e.role)}</span></div><ul>${(e.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}` : ''}
-    <h2>Skills</h2><div class="r-skills">${Object.entries(P.skills).map(([c, l]) => `<b>${esc(c)}</b><span>${esc(l.join(', '))}</span>`).join('')}</div>
-    ${P.education?.length ? `<h2>Education</h2>${P.education.map(e => `<div class="r-item"><div class="r-row"><b>${esc(e.degree)}</b><span class="r-sub">${esc(e.period)}</span></div><div class="r-sub">${esc(e.school)}</div></div>`).join('')}` : ''}`;
+  const R = P.resume;
+  const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  const contact = [esc(P.location), link('mailto:' + P.email, P.email), ...[P.links.linkedin, P.links.github].filter(Boolean).map(u => link(u, shortUrl(u)))].join(' | ');
+  const list = pts => `<ul>${(pts || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
+  return `<h1>${esc(P.name)}</h1><div class="r-title">${esc(R.headline)}</div><div class="r-contact">${contact}</div>
+    <h2>Professional summary</h2><p>${esc(R.summary)}</p>
+    <h2>Work experience</h2>${P.experience.filter(e => !e.hideOnResume).map(e => `<div class="r-item"><div class="r-row"><b>${esc(e.org)}</b><span>${esc(e.period)}</span></div><div class="r-role">${esc(e.role)}</div>${list(e.points)}</div>`).join('')}
+    <h2>Product projects</h2><ul>${R.projects.map(p => `<li><b>${esc(p.name)}</b> (${link('https://' + p.link + '/', p.link)}): ${esc(p.text)}</li>`).join('')}</ul>
+    <h2>Skills</h2>${Object.entries(P.skills).map(([c, l]) => `<div><b>${esc(c)}:</b> ${esc(l.join(', '))}</div>`).join('')}
+    <h2>Leadership &amp; extracurricular</h2><ul>${P.leadership.map(e => `<li><b>${esc(e.org)}</b> (${esc(e.role)}): ${esc(e.points.join('. '))}.</li>`).join('')}</ul>
+    <h2>Education</h2>${P.education.map(e => `<div class="r-row"><div><b>${esc(e.degree)}</b>, ${esc(e.school)}</div><span>${esc(e.period)}</span></div>`).join('')}`;
 }
 
 function renderResume(body, win) {
@@ -463,7 +488,7 @@ function downloadResume() {
   if (P.resumeFile) {
     const a = document.createElement('a');
     a.href = P.resumeFile;
-    a.download = `${P.name.replace(/\s+/g, '_')}_Resume.pdf`;
+    a.download = P.resumeFile.split('/').pop();
     a.click();
     return;
   }

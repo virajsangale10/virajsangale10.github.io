@@ -76,9 +76,9 @@ function boot(onDone) {
   requestAnimationFrame(frame);
 }
 
-/* After the boot screen: open About Me and say hello */
+/* After the boot screen: open Projects and say hello */
 function welcome() {
-  setTimeout(() => WM.open('about'), 450);
+  setTimeout(() => WM.open('files', { loc: 'projects' }), 450);
   setTimeout(() => Notify('Welcome 👋', isMobile()
     ? 'Tap folders to open them, or use the dock below.'
     : 'Double-click folders, drag windows around, or press Ctrl + K to search.', {

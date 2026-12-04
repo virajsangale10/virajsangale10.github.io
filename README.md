@@ -10,7 +10,8 @@ Everything on the site comes from [`js/data.js`](js/data.js): profile, projects,
 
 - Photo widget: set `photo` to an image path, e.g. `assets/me.jpg`
 - Instagram grid: add pictures to `assets/insta/` and list them in `instagram.photos`
-- Resume download: set `resumeFile`, e.g. `assets/resume.pdf` (otherwise it prints the built-in resume)
+- Project pages show the README copies in `assets/readmes/` (GitHub versions are used when newer)
+- Resume download: set `resumeFile`, e.g. `assets/resume.pdf`  (remake it from the Resume window after edits)
 
 ## Run locally
 
