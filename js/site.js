@@ -12,7 +12,7 @@
   // Which version this page is: main (mix), /p/ (product) or /c/ (Founder's Office)
   const V = (P.versions && P.versions[window.SITE_VERSION]) || {};
   const ROOT = window.SITE_ROOT || '';
-  const url = u => (!u || /^(https?:|mailto:)/.test(u)) ? u : ROOT + u;
+  const url = u => (!u || /^(https?:|mailto:|tel:)/.test(u)) ? u : ROOT + u;
   const order = V.projectOrder || P.projects.map(p => p.id);
   const PROJECTS = order.map(id => P.projects.find(p => p.id === id)).filter(Boolean);
   const CV = url(V.resumeFile || P.resumeFile);
@@ -98,13 +98,14 @@
   /* ---------- Contact ---------- */
   const links = [
     ['Email', 'mailto:' + P.email, P.email],
+    ...(P.phone ? [['Phone', 'tel:' + P.phone.replace(/\s/g, ''), P.phone]] : []),
     ['LinkedIn', P.links.linkedin, 'Connect'],
     ['GitHub', P.links.github, short(P.links.github)],
     ['Instagram', P.instagram?.url, '@' + (P.instagram?.handle || '')],
     ['CV (PDF)', CV, 'Download'],
   ].filter(l => l[1]);
   $('#contact-list').innerHTML = links.map(([t, u, s], i) => `
-    <a class="c-row ${i === 0 ? 'primary' : ''}" href="${esc(u)}" ${u.startsWith('mailto:') ? '' : 'target="_blank" rel="noopener"'}>
+    <a class="c-row ${i === 0 ? 'primary' : ''}" href="${esc(u)}" ${/^(mailto|tel):/.test(u) ? '' : 'target="_blank" rel="noopener"'}>
       <b>${esc(t)}</b><span>${esc(s)}</span><i aria-hidden="true">→</i>
     </a>`).join('');
 

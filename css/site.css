@@ -241,7 +241,6 @@ section{scroll-margin-top:64px}
   .contact{grid-template-columns:repeat(3,1fr);gap:14px}
   .c-row{min-height:84px;padding:14px 20px}
   .c-row:not(.primary):hover{background:color-mix(in srgb,var(--paper) 10%,transparent)}
-  .c-row.primary{grid-column:span 2}
 
   .sheet{left:auto;width:min(760px,92vw);transform:translateX(100%);box-shadow:-20px 0 60px rgba(0,0,0,.2)}
   .sheet.open{transform:none}

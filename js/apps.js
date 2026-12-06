@@ -224,6 +224,7 @@ function renderAbout(body) {
       <dl class="about-rows">
         <dt>Location</dt><dd>${esc(P.location)}</dd>
         <dt>Email</dt><dd>${esc(P.email)}</dd>
+        ${P.phone ? `<dt>Phone</dt><dd>${esc(P.phone)}</dd>` : ''}
         <dt>Focus</dt><dd>${esc(focus)}</dd>
         <dt>Projects</dt><dd>${P.projects.length}</dd>
       </dl>
@@ -266,7 +267,7 @@ function renderTerminal(body, win) {
   const CAT = {
     'skills.txt': () => Object.entries(P.skills).map(([c, l]) => `<span class="t-acc">${esc(c.padEnd(11))}</span>${esc(l.join(', '))}`).join('\n'),
     'experience.txt': () => P.experience.map(e => `<span class="t-acc">${esc(e.role)}</span> @ ${esc(e.org)} <span class="t-dim">(${esc(e.period)})</span>${(e.points || []).map(p => `\n  • ${esc(p)}`).join('')}`).join('\n\n'),
-    'contact.txt': () => [`email     ${esc(P.email)}`, `github    ${esc(shortUrl(P.links.github))}`, `linkedin  ${esc(shortUrl(P.links.linkedin))}`].join('\n'),
+    'contact.txt': () => [`email     ${esc(P.email)}`, ...(P.phone ? [`phone     ${esc(P.phone)}`] : []),`github    ${esc(shortUrl(P.links.github))}`, `linkedin  ${esc(shortUrl(P.links.linkedin))}`].join('\n'),
     'readme.txt': () => esc(P.readme),
     'resume.pdf': () => { WM.open('resume'); return '<span class="t-dim">Binary file — opened it in Resume instead.</span>'; },
   };
@@ -401,6 +402,7 @@ function renderContact(body) {
       <textarea class="m-body" placeholder="Hi ${esc(firstName)}, …"></textarea>
       <div class="mail-foot">
         <a class="link-chip" href="mailto:${esc(P.email)}">${G.mail}${esc(P.email)}</a>
+        ${P.phone ? `<a class="link-chip" href="tel:${esc(P.phone.replace(/\s/g, ''))}">${G.phone}${esc(P.phone)}</a>` : ''}
         ${P.links.github ? `<a class="link-chip" href="${esc(P.links.github)}" target="_blank" rel="noopener">${G.code}GitHub</a>` : ''}
         ${P.links.linkedin ? `<a class="link-chip" href="${esc(P.links.linkedin)}" target="_blank" rel="noopener">${G.link}LinkedIn</a>` : ''}
       </div>
@@ -561,6 +563,7 @@ function renderSettings(body, win, args) {
         <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">${avatarHTML('lg')}<div><b style="font-size:17px">${esc(P.name)}</b><div class="muted">${esc(P.title)}</div></div></div>
         <div class="s-row"><span>Location</span><span>${esc(P.location)}</span></div>
         <div class="s-row"><span>Email</span><span>${esc(P.email)}</span></div>
+        ${P.phone ? `<div class="s-row"><span>Phone</span><span>${esc(P.phone)}</span></div>` : ''}
         <div class="s-row"><span>Projects</span><span>${P.projects.length}</span></div>
         <div class="s-row"><span>Skills</span><span>${Object.values(P.skills).flat().length}</span></div>
         <div class="s-row"><span>Version</span><span>1.0</span></div>
