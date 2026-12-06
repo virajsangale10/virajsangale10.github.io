@@ -15,6 +15,11 @@ Everything on the site comes from [`js/data.js`](js/data.js): profile, projects,
 - Project pages show the README copies in `assets/readmes/` (GitHub versions are used when newer)
 - Resume download: set `resumeFile`, e.g. `assets/resume.pdf`  (remake it from the Resume window after edits)
 
+## Role versions
+
+- `/p/` is the product version and `/c/` is the Founder's Office version. Their wording is in `versions` in [`js/data.js`](js/data.js).
+- After changing `index.html`, run `node tools/make-versions.cjs` to remake `p/` and `c/`.
+
 ## Run locally
 
 ```

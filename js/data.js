@@ -180,6 +180,56 @@ window.PROFILE = {
     { degree: "Diploma in Mechanical Engineering", school: "K K Wagh Polytechnic, Nashik · MSBTE · 91.95%", period: "Aug 2021" },
   ],
 
+  // Two extra versions of the main site, for sending to specific roles:
+  //   /p/  → product roles      /c/  → Founder's Office / Chief of Staff roles
+  // Anything not set here comes from the main data above.
+  versions: {
+    pm: {
+      title: "Product · 0-to-1 products, end to end",
+      intro: "Product builder who owns 0-to-1 products end-to-end: understanding users, writing requirements, prioritizing, building hands-on, launching and iterating.",
+      stats: [
+        ["30%+", "client efficiency on a finance app I led"],
+        ["3", "internal platforms I managed as PM"],
+        ["50–60%", "less manual work on those platforms"],
+        ["~2 yrs", "owning product at Datachamps"],
+      ],
+      projectOrder: ["creditdesk", "upstream", "batchlens", "datachamps"],
+      steps: [
+        ["Understand users", "Sit with the people doing the work and find where their hours go."],
+        ["Write the PRD", "Requirements, flows and edge cases, with trade-offs made with engineering."],
+        ["Prioritize", "Scope what matters first and plan the roadmap around it."],
+        ["Build hands-on", "Prototype in React, FastAPI and Python when that is the fastest way to a decision."],
+        ["Launch and iterate", "Ship, track adoption and usability, and feed it into the next release."],
+      ],
+      resumeFile: "assets/Viraj_Sangale_Product_Manager_CV.pdf",
+    },
+    cos: {
+      title: "Founder's Office · Strategy & Operations",
+      intro: "Founder's Office professional with almost two years of working directly with the CEO at Datachamps, across product, operations and strategy.",
+      stats: [
+        ["~2 yrs", "working directly with the CEO"],
+        ["50–60%", "less manual work after fixing root causes"],
+        ["30%+", "client efficiency on a finance app I led"],
+        ["200+", "buildthon participants I coordinated"],
+      ],
+      projectOrder: ["datachamps", "creditdesk", "upstream", "batchlens"],
+      steps: [
+        ["Take the CEO's list", "Pick up priorities across product, operations and strategy."],
+        ["Plan it", "Break each one into a plan with owners and dates."],
+        ["Align the teams", "Turn needs into decisions across engineering, ops and finance."],
+        ["Make it repeatable", "Build SOPs so execution never depends on one person."],
+        ["Review and improve", "Run feedback loops and feed the results into the next priorities."],
+      ],
+      skills: {
+        "Strategy & GTM": ["GTM Strategy", "Brand Positioning", "Market Research", "Business Model Development", "Pricing Analysis"],
+        Execution: ["Cross-functional Execution", "SOPs", "Stakeholder Management", "Client & Vendor Management", "Process Improvement", "PRDs"],
+        Tools: ["SQL", "Python", "Data Analysis", "Figma", "Google Workspace", "Microsoft Office"],
+      },
+      // No Founder's Office CV online yet (the one in JOB PLAN has your phone number), so this uses the PM CV
+      resumeFile: "assets/Viraj_Sangale_Product_Manager_CV.pdf",
+    },
+  },
+
   notes: [
     { title: "Hello 👋", date: "Today", body: "Thanks for visiting my desktop.\nPoke around — open the Projects folder, read my resume, or try the Terminal.\nIf something here makes you want to talk, Mail is in the dock." },
     { title: "How I work", date: "Always", body: "I take the messy, ambiguous problems and turn them into plans with owners and dates.\nI'd rather build a system than play the hero — the goal is that execution never depends on one person.\nAnd when a working prototype is the fastest way to a decision, I build it myself." },

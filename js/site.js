@@ -9,14 +9,22 @@
   const short = u => (u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
   const first = P.name.split(' ')[0];
 
+  // Which version this page is: main (mix), /p/ (product) or /c/ (Founder's Office)
+  const V = (P.versions && P.versions[window.SITE_VERSION]) || {};
+  const ROOT = window.SITE_ROOT || '';
+  const url = u => (!u || /^(https?:|mailto:)/.test(u)) ? u : ROOT + u;
+  const order = V.projectOrder || P.projects.map(p => p.id);
+  const PROJECTS = order.map(id => P.projects.find(p => p.id === id)).filter(Boolean);
+  const CV = url(V.resumeFile || P.resumeFile);
+
   // Facts from the CV
-  const STATS = [
+  const STATS = V.stats || [
     ['~2 yrs', "in a founder's office"],
     ['30%+', 'client efficiency on a finance app I led'],
     ['50–60%', 'less manual work on internal platforms'],
     ['21.1 km', 'half marathon finisher'],
   ];
-  const STEPS = [
+  const STEPS = V.steps || [
     ['Understand', 'Talk to users and read the data until the real cause shows up.'],
     ['Decide', 'Write the PRD and make the trade-offs with engineering, ops and finance.'],
     ['Build', 'Prototype it myself when that is the fastest way to a decision.'],
@@ -37,8 +45,8 @@
     <div class="hero-main">
       <p class="hand">hi, I'm</p>
       <h1>${esc(first)} <span>${esc(P.name.split(' ').slice(1).join(' '))}</span></h1>
-      <p class="hero-role">${esc(P.title)}</p>
-      <p class="hero-bio">${esc(P.bio.split(/(?<=\.)\s/)[0])}</p>
+      <p class="hero-role">${esc(V.title || P.title)}</p>
+      <p class="hero-bio">${esc(V.intro || P.bio.split(/(?<=\.)\s/)[0])}</p>
       <div class="status"><i></i>${esc(P.status)}</div>
       <div class="cta">
         <a class="btn big primary" href="#work">See my work</a>
@@ -46,12 +54,12 @@
       </div>
     </div>
     ${noteHTML('hero-note')}`;
-  $('#top-cv').href = P.resumeFile;
+  $('#top-cv').href = CV;
 
   $('#stats').innerHTML = STATS.map(([n, t]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('');
 
   /* ---------- Projects ---------- */
-  $('#route').innerHTML = P.projects.map((p, i) => `
+  $('#route').innerHTML = PROJECTS.map((p, i) => `
     <article class="cp" style="--c:${['#ff5b1f', '#2f6bff', '#0e9f8c', '#8b5cf6'][i % 4]}">
       <div class="cp-km">KM ${String(i + 1).padStart(2, '0')}</div>
       <div class="cp-card">
@@ -78,7 +86,7 @@
     </details>`;
   $('#journey-list').innerHTML = P.experience.filter(e => !e.hideOnResume).map((e, i) => job(e, i === 0)).join('')
     + P.education.map(e => `<div class="edu"><span class="job-when">${esc(e.period)}</span><b>${esc(e.degree)}</b><span class="job-org">${esc(e.school)}</span></div>`).join('');
-  $('#skills').innerHTML = Object.entries(P.skills).map(([c, l]) => `<div class="sk"><p>${esc(c)}</p><div>${l.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>`).join('');
+  $('#skills').innerHTML = Object.entries(V.skills || P.skills).map(([c, l]) => `<div class="sk"><p>${esc(c)}</p><div>${l.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>`).join('');
 
   /* ---------- Off the clock ---------- */
   const lead = P.leadership || [];
@@ -93,7 +101,7 @@
     ['LinkedIn', P.links.linkedin, 'Connect'],
     ['GitHub', P.links.github, short(P.links.github)],
     ['Instagram', P.instagram?.url, '@' + (P.instagram?.handle || '')],
-    ['CV (PDF)', P.resumeFile, 'Download'],
+    ['CV (PDF)', CV, 'Download'],
   ].filter(l => l[1]);
   $('#contact-list').innerHTML = links.map(([t, u, s], i) => `
     <a class="c-row ${i === 0 ? 'primary' : ''}" href="${esc(u)}" ${u.startsWith('mailto:') ? '' : 'target="_blank" rel="noopener"'}>
@@ -121,7 +129,7 @@
     $('#sheet-x').focus();
     const box = body.querySelector('.md');
     try {
-      const r = await fetch(p.readme);
+      const r = await fetch(url(p.readme));
       if (!r.ok) throw new Error(r.status);
       box.innerHTML = Markdown.render(await r.text(), { repo: p.code });
     } catch (err) {

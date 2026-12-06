@@ -13,7 +13,7 @@ const types = {
 
 http.createServer((req, res) => {
   const urlPath = decodeURIComponent(req.url.split('?')[0]);
-  const file = path.join(root, urlPath === '/' ? 'index.html' : urlPath);
+  const file = path.join(root, urlPath.endsWith('/') ? urlPath + 'index.html' : urlPath);
   if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404); return res.end('Not found'); }
