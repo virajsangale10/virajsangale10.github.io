@@ -1,0 +1,169 @@
+/* ============================================================
+   Phone version: a simple scrolling page built from js/data.js
+   ============================================================ */
+(() => {
+  const P = window.PROFILE;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const short = u => (u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  const first = P.name.split(' ')[0];
+
+  // Facts from the CV
+  const STATS = [
+    ['~2 yrs', "in a founder's office"],
+    ['30%+', 'client efficiency on a finance app I led'],
+    ['50–60%', 'less manual work on internal platforms'],
+    ['21.1 km', 'half marathon finisher'],
+  ];
+  const STEPS = [
+    ['Understand', 'Talk to users and read the data until the real cause shows up.'],
+    ['Decide', 'Write the PRD and make the trade-offs with engineering, ops and finance.'],
+    ['Build', 'Prototype it myself when that is the fastest way to a decision.'],
+    ['Launch', 'Ship it with SOPs, so it never depends on one person.'],
+    ['Improve', 'Run feedback loops on adoption, usability and workflows.'],
+  ];
+  const ICON = {
+    demo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>',
+  };
+
+  /* ---------- Hero ---------- */
+  $('#home').innerHTML = `
+    <p class="hand">hi, I'm</p>
+    <h1>${esc(first)}<br><span>${esc(P.name.split(' ').slice(1).join(' '))}</span></h1>
+    <div class="bib">
+      <div class="bib-top"><span>${esc(P.location.split(',')[0].toUpperCase())}</span><span>RACE NO.</span></div>
+      <div class="bib-no">21.1</div>
+      <div class="bib-name">${esc(P.title)}</div>
+      <div class="bib-status"><i></i>${esc(P.status)}</div>
+    </div>
+    <div class="cta">
+      <a class="btn big primary" href="#work">See my work</a>
+      <a class="btn big" href="#contact">Say hi</a>
+    </div>`;
+  $('#top-cv').href = P.resumeFile;
+
+  $('#stats').innerHTML = STATS.map(([n, t]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('');
+
+  /* ---------- Projects ---------- */
+  $('#route').innerHTML = P.projects.map((p, i) => `
+    <article class="cp" style="--c:${['#ff5b1f', '#2f6bff', '#0e9f8c', '#8b5cf6'][i % 4]}">
+      <div class="cp-km">KM ${String(i + 1).padStart(2, '0')}</div>
+      <div class="cp-card">
+        <button class="cp-main" data-open="${esc(p.id)}" aria-label="Read about ${esc(p.name)}">
+          <span class="cp-year">${esc(p.year)}</span>
+          <h3>${esc(p.name)}</h3>
+          <p>${esc(p.tagline)}</p>
+          <span class="cp-more">Read the story →</span>
+        </button>
+        ${p.live || p.code ? `<div class="cp-links">
+          ${p.live ? `<a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener">${ICON.demo}Live demo</a>` : ''}
+          ${p.code ? `<a class="btn" href="${esc(p.code)}" target="_blank" rel="noopener">${ICON.code}Code</a>` : ''}
+        </div>` : '<div class="cp-links"><span class="cp-note">Company work · no public demo</span></div>'}
+      </div>
+    </article>`).join('');
+
+  /* ---------- How I work ---------- */
+  $('#steps').innerHTML = STEPS.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
+
+  /* ---------- Journey ---------- */
+  const job = (e, open) => `<details class="job" ${open ? 'open' : ''}>
+      <summary><span class="job-when">${esc(e.period)}</span><b>${esc(e.role)}</b><span class="job-org">${esc(e.org)}</span></summary>
+      <ul>${(e.points || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    </details>`;
+  $('#journey-list').innerHTML = P.experience.filter(e => !e.hideOnResume).map((e, i) => job(e, i === 0)).join('')
+    + P.education.map(e => `<div class="edu"><span class="job-when">${esc(e.period)}</span><b>${esc(e.degree)}</b><span class="job-org">${esc(e.school)}</span></div>`).join('');
+  $('#skills').innerHTML = Object.entries(P.skills).map(([c, l]) => `<div class="sk"><p>${esc(c)}</p><div>${l.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>`).join('');
+
+  /* ---------- Off the clock ---------- */
+  const lead = P.leadership || [];
+  $('#off').innerHTML = `
+    <div class="note">
+      <p class="hand">${esc(P.sticky.title)}</p>
+      ${P.sticky.lines.map(l => `<p>${esc(l)}</p>`).join('')}
+    </div>
+    ${lead.map(e => `<div class="off-card"><b>${esc(e.org)}</b><span class="job-org">${esc(e.role)}</span><p>${esc(e.points.join('. '))}.</p></div>`).join('')}
+    ${P.instagram?.url ? `<a class="btn big ig" href="${esc(P.instagram.url)}" target="_blank" rel="noopener">See the runs on @${esc(P.instagram.handle)}</a>` : ''}`;
+
+  /* ---------- Contact ---------- */
+  const links = [
+    ['Email', 'mailto:' + P.email, P.email],
+    ['LinkedIn', P.links.linkedin, 'Connect'],
+    ['GitHub', P.links.github, short(P.links.github)],
+    ['Instagram', P.instagram?.url, '@' + (P.instagram?.handle || '')],
+    ['CV (PDF)', P.resumeFile, 'Download'],
+  ].filter(l => l[1]);
+  $('#contact-list').innerHTML = links.map(([t, u, s], i) => `
+    <a class="c-row ${i === 0 ? 'primary' : ''}" href="${esc(u)}" ${u.startsWith('mailto:') ? '' : 'target="_blank" rel="noopener"'}>
+      <b>${esc(t)}</b><span>${esc(s)}</span><i aria-hidden="true">→</i>
+    </a>`).join('');
+
+  /* ---------- Project sheet (README) ---------- */
+  const sheet = $('#sheet'), body = $('#sheet-body');
+  async function openSheet(id, push = true) {
+    const p = P.projects.find(x => x.id === id);
+    if (!p) return;
+    if (push) history.pushState({ sheet: id }, '', '#' + id);
+    $('#sheet-title').textContent = p.name;
+    body.innerHTML = `
+      ${p.live || p.code ? `<div class="sheet-links">
+        ${p.live ? `<a class="btn big primary" href="${esc(p.live)}" target="_blank" rel="noopener">${ICON.demo}Open live demo</a>` : ''}
+        ${p.code ? `<a class="btn big" href="${esc(p.code)}" target="_blank" rel="noopener">${ICON.code}GitHub repo</a>` : ''}
+      </div>` : ''}
+      <div class="md"><p>Loading…</p></div>`;
+    sheet.hidden = false;
+    requestAnimationFrame(() => sheet.classList.add('open'));
+    document.body.classList.add('locked');
+    body.scrollTop = 0;
+    $('#sheet-x').focus();
+    const box = body.querySelector('.md');
+    try {
+      const r = await fetch(p.readme);
+      if (!r.ok) throw new Error(r.status);
+      box.innerHTML = Markdown.render(await r.text(), { repo: p.code });
+    } catch (err) {
+      box.innerHTML = `<p>This couldn't load.${p.code ? ` <a href="${esc(p.code)}#readme" target="_blank" rel="noopener">Read it on GitHub</a>.` : ''}</p>`;
+    }
+  }
+  function closeSheet(fromHistory) {
+    if (sheet.hidden) return;
+    sheet.classList.remove('open');
+    document.body.classList.remove('locked');
+    setTimeout(() => { sheet.hidden = true; }, 280);
+    if (!fromHistory && history.state && history.state.sheet) history.back();
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-open]');
+    if (b) openSheet(b.dataset.open);
+  });
+  $('#sheet-x').onclick = () => closeSheet(false);
+  addEventListener('popstate', e => { e.state && e.state.sheet ? openSheet(e.state.sheet, false) : closeSheet(true); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(false); });
+  // Links like mobile.html#creditdesk open that project
+  const fromHash = () => {
+    const id = location.hash.slice(1);
+    if (!P.projects.some(p => p.id === id)) return;
+    history.replaceState(null, '', location.pathname);
+    openSheet(id);
+  };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+
+  /* ---------- Active tab + reveal on scroll ---------- */
+  const tabs = [...document.querySelectorAll('.tabs a')];
+  const watch = ['home', 'work', 'journey', 'contact'].map(id => document.getElementById(id));
+  const setTab = () => {
+    const y = scrollY + innerHeight * 0.35;
+    let cur = 'home';
+    watch.forEach(s => { if (s.offsetTop <= y) cur = s.id; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = 'contact';
+    tabs.forEach(t => t.classList.toggle('on', t.dataset.tab === cur));
+  };
+  addEventListener('scroll', setTab, { passive: true });
+  setTab();
+
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.sec h2, .cp, .steps li, .job, .edu, .off > *, .c-row, .stat').forEach(el => { el.classList.add('rv'); io.observe(el); });
+  }
+})();

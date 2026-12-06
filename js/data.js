@@ -121,6 +121,17 @@ window.PROFILE = {
         "Prototyped and built products hands-on with React, FastAPI and Python, including a RAG system.",
         "Built SOPs and workflows that turned CEO-level vision into repeatable product systems, removing dependency on any single individual.",
       ],
+      // The CV names Monthly Close; the portfolio pages above do not
+      resumePoints: [
+        "Started as a direct extension of the CEO; within months grew from cross-functional execution into owning product management across product, operations and strategy.",
+        "Led product for Monthly Close, a financial app with GST and cash reconciliation engines; external clients now use Monthly Close and the ticketing app, with efficiency up 30% or more.",
+        "Acted as product manager for three internal platforms (HRM, LMS, project tracking): user discovery, requirements, prioritization, scoping, roadmap, launch and outcome tracking.",
+        "Used data analysis to find root causes across HR, training and project management and cut manual overhead by 50–60%.",
+        "Translated needs into PRDs and trade-off decisions, working across engineering, operations, finance and compliance-sensitive workflows.",
+        "Ran post-launch feedback loops with stakeholders to improve adoption, usability and workflows.",
+        "Prototyped and built products hands-on with React, FastAPI and Python, including a RAG system.",
+        "Built SOPs and workflows that turned CEO-level vision into repeatable product systems, removing dependency on any single individual.",
+      ],
     },
     {
       role: "Founding Member",

@@ -450,7 +450,7 @@ function resumeHTML() {
   const list = pts => `<ul>${(pts || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
   return `<h1>${esc(P.name)}</h1><div class="r-title">${esc(R.headline)}</div><div class="r-contact">${contact}</div>
     <h2>Professional summary</h2><p>${esc(R.summary)}</p>
-    <h2>Work experience</h2>${P.experience.filter(e => !e.hideOnResume).map(e => `<div class="r-item"><div class="r-row"><b>${esc(e.org)}</b><span>${esc(e.period)}</span></div><div class="r-role">${esc(e.role)}</div>${list(e.points)}</div>`).join('')}
+    <h2>Work experience</h2>${P.experience.filter(e => !e.hideOnResume).map(e => `<div class="r-item"><div class="r-row"><b>${esc(e.org)}</b><span>${esc(e.period)}</span></div><div class="r-role">${esc(e.role)}</div>${list(e.resumePoints || e.points)}</div>`).join('')}
     <h2>Product projects</h2><ul>${R.projects.map(p => `<li><b>${esc(p.name)}</b> (${link('https://' + p.link + '/', p.link)}): ${esc(p.text)}</li>`).join('')}</ul>
     <h2>Skills</h2>${Object.entries(P.skills).map(([c, l]) => `<div><b>${esc(c)}:</b> ${esc(l.join(', '))}</div>`).join('')}
     <h2>Leadership &amp; extracurricular</h2><ul>${P.leadership.map(e => `<li><b>${esc(e.org)}</b> (${esc(e.role)}): ${esc(e.points.join('. '))}.</li>`).join('')}</ul>
