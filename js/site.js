@@ -1,5 +1,6 @@
 /* ============================================================
-   Phone version: a simple scrolling page built from js/data.js
+   Main site (phone and laptop): one scrolling page built from js/data.js
+   The Mac-style version lives in desktop.html
    ============================================================ */
 (() => {
   const P = window.PROFILE;
@@ -28,19 +29,23 @@
   };
 
   /* ---------- Hero ---------- */
-  $('#home').innerHTML = `
-    <p class="hand">hi, I'm</p>
-    <h1>${esc(first)}<br><span>${esc(P.name.split(' ').slice(1).join(' '))}</span></h1>
-    <div class="bib">
-      <div class="bib-top"><span>${esc(P.location.split(',')[0].toUpperCase())}</span><span>RACE NO.</span></div>
-      <div class="bib-no">21.1</div>
-      <div class="bib-name">${esc(P.title)}</div>
-      <div class="bib-status"><i></i>${esc(P.status)}</div>
-    </div>
-    <div class="cta">
-      <a class="btn big primary" href="#work">See my work</a>
-      <a class="btn big" href="#contact">Say hi</a>
+  const noteHTML = cls => `<div class="note ${cls}">
+      <p class="hand">${esc(P.sticky.title)}</p>
+      ${P.sticky.lines.map(l => `<p>${esc(l)}</p>`).join('')}
     </div>`;
+  $('#home').innerHTML = `
+    <div class="hero-main">
+      <p class="hand">hi, I'm</p>
+      <h1>${esc(first)} <span>${esc(P.name.split(' ').slice(1).join(' '))}</span></h1>
+      <p class="hero-role">${esc(P.title)}</p>
+      <p class="hero-bio">${esc(P.bio.split(/(?<=\.)\s/)[0])}</p>
+      <div class="status"><i></i>${esc(P.status)} · ${esc(P.location.split(',')[0])}</div>
+      <div class="cta">
+        <a class="btn big primary" href="#work">See my work</a>
+        <a class="btn big" href="#contact">Say hi</a>
+      </div>
+    </div>
+    ${noteHTML('hero-note')}`;
   $('#top-cv').href = P.resumeFile;
 
   $('#stats').innerHTML = STATS.map(([n, t]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('');
@@ -78,10 +83,7 @@
   /* ---------- Off the clock ---------- */
   const lead = P.leadership || [];
   $('#off').innerHTML = `
-    <div class="note">
-      <p class="hand">${esc(P.sticky.title)}</p>
-      ${P.sticky.lines.map(l => `<p>${esc(l)}</p>`).join('')}
-    </div>
+    ${noteHTML('off-note')}
     ${lead.map(e => `<div class="off-card"><b>${esc(e.org)}</b><span class="job-org">${esc(e.role)}</span><p>${esc(e.points.join('. '))}.</p></div>`).join('')}
     ${P.instagram?.url ? `<a class="btn big ig" href="${esc(P.instagram.url)}" target="_blank" rel="noopener">See the runs on @${esc(P.instagram.handle)}</a>` : ''}`;
 
@@ -99,7 +101,7 @@
     </a>`).join('');
 
   /* ---------- Project sheet (README) ---------- */
-  const sheet = $('#sheet'), body = $('#sheet-body');
+  const sheet = $('#sheet'), body = $('#sheet-body'), scrim = $('#scrim');
   async function openSheet(id, push = true) {
     const p = P.projects.find(x => x.id === id);
     if (!p) return;
@@ -112,7 +114,8 @@
       </div>` : ''}
       <div class="md"><p>Loading…</p></div>`;
     sheet.hidden = false;
-    requestAnimationFrame(() => sheet.classList.add('open'));
+    scrim.hidden = false;
+    requestAnimationFrame(() => { sheet.classList.add('open'); scrim.classList.add('open'); });
     document.body.classList.add('locked');
     body.scrollTop = 0;
     $('#sheet-x').focus();
@@ -128,8 +131,9 @@
   function closeSheet(fromHistory) {
     if (sheet.hidden) return;
     sheet.classList.remove('open');
+    scrim.classList.remove('open');
     document.body.classList.remove('locked');
-    setTimeout(() => { sheet.hidden = true; }, 280);
+    setTimeout(() => { sheet.hidden = true; scrim.hidden = true; }, 280);
     if (!fromHistory && history.state && history.state.sheet) history.back();
   }
   document.addEventListener('click', e => {
@@ -137,9 +141,10 @@
     if (b) openSheet(b.dataset.open);
   });
   $('#sheet-x').onclick = () => closeSheet(false);
+  scrim.onclick = () => closeSheet(false);
   addEventListener('popstate', e => { e.state && e.state.sheet ? openSheet(e.state.sheet, false) : closeSheet(true); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(false); });
-  // Links like mobile.html#creditdesk open that project
+  // Links like /#creditdesk open that project
   const fromHash = () => {
     const id = location.hash.slice(1);
     if (!P.projects.some(p => p.id === id)) return;
@@ -150,7 +155,7 @@
   fromHash();
 
   /* ---------- Active tab + reveal on scroll ---------- */
-  const tabs = [...document.querySelectorAll('.tabs a')];
+  const tabs = [...document.querySelectorAll('.tabs a, .top-nav a')];
   const watch = ['home', 'work', 'journey', 'contact'].map(id => document.getElementById(id));
   const setTab = () => {
     const y = scrollY + innerHeight * 0.35;

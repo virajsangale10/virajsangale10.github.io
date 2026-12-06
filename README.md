@@ -1,6 +1,8 @@
 # Viraj Sangale — Portfolio
 
-A portfolio you explore like a Mac desktop: folders, draggable windows, a dock, a working terminal, search (Ctrl + K) and widgets.
+A running-themed portfolio that works on phones and laptops: projects with their READMEs, experience, and a downloadable CV.
+
+There is also a Mac-style version ([desktop.html](desktop.html)) you explore like a desktop: folders, draggable windows, a dock, a terminal and search (Ctrl + K).
 
 **Live:** https://virajsangale10.github.io/
 
