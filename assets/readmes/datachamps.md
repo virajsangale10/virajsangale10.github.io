@@ -1,6 +1,6 @@
 # Datachamps: products I worked on
 
-> Monthly Close and three internal platforms: HRM, LMS and project tracking.
+> A finance app for clients and three internal platforms: HRM, LMS and project tracking.
 
 I work in the Founder's Office at Datachamps Pvt Ltd, Nashik (January 2025 to present). I started as a direct extension of the CEO and, within months, grew into owning product management across product, operations and strategy.
 
@@ -10,14 +10,14 @@ These are company products, so there is no public demo or code to share. This pa
 
 | Product | Who uses it | My role |
 |---|---|---|
-| Monthly Close | External paying clients | Led product |
+| Finance app (GST and cash reconciliation) | External paying clients | Led product |
 | HRM | Internal teams | Product manager |
 | LMS | Internal teams | Product manager |
 | Project tracking | Internal teams | Product manager |
 
 ---
 
-## 1. Monthly Close
+## 1. Finance app
 
 A finance app for GST and cash reconciliation.
 
@@ -29,7 +29,7 @@ A finance app for GST and cash reconciliation.
 - Kept improving it after launch.
 
 **Result**
-- External paying clients now use Monthly Close and our ticketing app, with efficiency up 30% or more.
+- External paying clients now use the finance app and our ticketing app, with efficiency up 30% or more.
 
 ## 2. HRM
 

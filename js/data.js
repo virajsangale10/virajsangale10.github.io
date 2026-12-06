@@ -82,7 +82,7 @@ window.PROFILE = {
       id: "datachamps",
       name: "Datachamps Products",
       year: "2025",
-      tagline: "Monthly Close, HRM, LMS and project tracking.",
+      tagline: "A finance app, HRM, LMS and project tracking.",
       live: "",
       code: "",
       readme: "assets/readmes/datachamps.md",
@@ -113,7 +113,7 @@ window.PROFILE = {
       period: "Jan 2025 – Present",
       points: [
         "Started as a direct extension of the CEO; within months grew from cross-functional execution into owning product management across product, operations and strategy.",
-        "Led product for Monthly Close, a financial app with GST and cash reconciliation engines; external clients now use Monthly Close and the ticketing app, with efficiency up 30% or more.",
+        "Led product for a financial app with GST and cash reconciliation engines; external clients now use it and the ticketing app, with efficiency up 30% or more.",
         "Acted as product manager for three internal platforms (HRM, LMS, project tracking): user discovery, requirements, prioritization, scoping, roadmap, launch and outcome tracking.",
         "Used data analysis to find root causes across HR, training and project management and cut manual overhead by 50–60%.",
         "Translated needs into PRDs and trade-off decisions, working across engineering, operations, finance and compliance-sensitive workflows.",
