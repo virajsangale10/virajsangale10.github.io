@@ -39,7 +39,7 @@
       <h1>${esc(first)} <span>${esc(P.name.split(' ').slice(1).join(' '))}</span></h1>
       <p class="hero-role">${esc(P.title)}</p>
       <p class="hero-bio">${esc(P.bio.split(/(?<=\.)\s/)[0])}</p>
-      <div class="status"><i></i>${esc(P.status)} · ${esc(P.location.split(',')[0])}</div>
+      <div class="status"><i></i>${esc(P.status)}</div>
       <div class="cta">
         <a class="btn big primary" href="#work">See my work</a>
         <a class="btn big" href="#contact">Say hi</a>
