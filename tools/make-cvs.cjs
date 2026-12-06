@@ -10,16 +10,11 @@ const { spawn } = require('child_process');
 const root = path.join(__dirname, '..');
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 
-// Load the site data and the CV template from js/apps.js
+// Load the site data and the CV layout (tools/cv-template.cjs)
 const win = {};
 new Function('window', fs.readFileSync(path.join(root, 'js/data.js'), 'utf8'))(win);
 const P = win.PROFILE;
-const apps = fs.readFileSync(path.join(root, 'js/apps.js'), 'utf8');
-const css = apps.match(/const RESUME_CSS = `([\s\S]*?)`;/)[1];
-const fn = apps.match(/function resumeHTML\(R = P\.resume\) \{[\s\S]*?\n\}\n/)[0];
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const shortUrl = u => (u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-const resumeHTML = new Function('P', 'esc', 'shortUrl', fn + '; return resumeHTML;')(P, esc, shortUrl);
+const { css, esc, resumeHTML } = require('./cv-template.cjs')(P);
 
 const cos = P.versions.cos;
 const CVS = [

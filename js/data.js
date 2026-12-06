@@ -4,54 +4,25 @@
    ============================================================ */
 window.PROFILE = {
   name: "Viraj Sangale",
-  initials: "VS",
   title: "Founder's Office · Product & Operations",
   location: "Nashik, Maharashtra",
   email: "virajsangle2019@gmail.com",
-  phone: "+91 7796518137",            // shown on the CVs
-  avatar: "",                 // e.g. "assets/avatar.jpg" — leave empty to show initials
-  photo: "assets/me-running.jpg", // shown next to the intro on the main site, and in the Mac-style photo widget
+  phone: "+91 7796518137",            // shown on the CVs and in Contact
+  photo: "assets/me-running.jpg",     // shown next to the intro
   about: "I started at Datachamps as the CEO's extension and grew into owning product: a finance app now used by paying clients, and three internal platforms. I like turning messy problems into plans, PRDs and working prototypes. Outside work, I'm usually out on a run.",
   status: "Open to work",
   links: {
     github: "https://github.com/virajsangale10",
     linkedin: "https://www.linkedin.com/in/viraj-sangale-4a5597210",
   },
-  // Instagram — save your favourite pictures into assets/insta/ and list them in "photos".
-  // They fill the Instagram app grid, the Instagram widget and the photo widget slideshow.
   instagram: {
     handle: "viraj.logs",
     url: "https://www.instagram.com/viraj.logs/",
-    bio: "Runner · builder · Nashik",
-    photos: [
-      // "assets/insta/1.jpg",
-      // "assets/insta/2.jpg",
-    ],
   },
   bio: "Founder's Office operator at Datachamps, working directly with the CEO for close to two years. I take ambiguous problems, break them into plans with owners and dates, and see them through to shipped outcomes, including three internal platforms. I'd rather build systems than play the hero, and I'm hands-on enough to prototype a solution myself when that's the fastest way to a decision.",
-  resumeFile: "assets/Viraj_Sangale_Product_Manager_CV.pdf", // made from the resume below; remake it after edits
+  resumeFile: "assets/Viraj_Sangale_Product_Manager_CV.pdf", // made by tools/make-cvs.cjs; remake it after CV edits
 
-  // The yellow sticky note on the desktop
-  sticky: {
-    title: "VIRAJ",
-    lines: [
-      "🏃 Runner — half marathon & 30 km trail finisher, training for a full",
-      "💡 Product enthusiast — always asking “why would someone use this?”",
-      "🧭 Chief-of-Staff-type generalist — CEO's list → plans → shipped",
-      "✨ …and a little bit of everything else",
-    ],
-    sign: "say hi →",
-  },
-
-  // Shows in the panel that opens when you click the clock
-  today: [
-    { time: "6:00 AM", title: "Weekly run with DTBM", color: "#34c759" },
-    { time: "10:00 AM", title: "Priorities review with the CEO", color: "#0a7aff" },
-    { time: "4:00 PM", title: "Free for a chat — say hi!", color: "#ff9f0a" },
-  ],
-
-  // Each project opens its README. "readme" is the copy kept in this site;
-  // projects with a "code" link also check GitHub for a newer version.
+  // Each project opens its README ("readme" is the copy kept in this site).
   projects: [
     {
       id: "creditdesk",
@@ -251,23 +222,4 @@ window.PROFILE = {
       },
     },
   },
-
-  notes: [
-    { title: "Hello 👋", date: "Today", body: "Thanks for visiting my desktop.\nPoke around — open the Projects folder, read my resume, or try the Terminal.\nIf something here makes you want to talk, Mail is in the dock." },
-    { title: "How I work", date: "Always", body: "I take the messy, ambiguous problems and turn them into plans with owners and dates.\nI'd rather build a system than play the hero — the goal is that execution never depends on one person.\nAnd when a working prototype is the fastest way to a decision, I build it myself." },
-    { title: "Training for a full marathon", date: "This season", body: "Half marathon and a 30 km trail run done. The full is next.\nI'm a founding member of DTBM, Nashik's largest run club, and Race Director for our flagship events.\nRunning is where I do my best thinking." },
-  ],
-
-  readme: `Hi, I'm Viraj 👋
-
-Founder's Office operator, product person and runner from Nashik.
-
-How to look around:
-  •  Projects open when you arrive; double-click one to read its README
-  •  Open Resume.pdf for my resume
-  •  Use the dock at the bottom to open apps
-  •  Open Terminal and type "help"
-  •  Press Ctrl + K to search everything
-
-Want to talk? Open Mail from the dock.`,
 };

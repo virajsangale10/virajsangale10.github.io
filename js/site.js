@@ -1,6 +1,5 @@
 /* ============================================================
-   Main site (phone and laptop): one scrolling page built from js/data.js
-   The Mac-style version lives in desktop.html
+   The site (phone and laptop): one scrolling page built from js/data.js
    ============================================================ */
 (() => {
   const P = window.PROFILE;

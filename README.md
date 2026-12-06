@@ -2,18 +2,14 @@
 
 A running-themed portfolio that works on phones and laptops: projects with their READMEs, experience, and a downloadable CV.
 
-There is also a Mac-style version ([desktop.html](desktop.html)) you explore like a desktop: folders, draggable windows, a dock, a terminal and search (Ctrl + K).
-
 **Live:** https://virajsangale10.github.io/
 
 ## Edit the content
 
-Everything on the site comes from [`js/data.js`](js/data.js): profile, projects, experience, skills, the sticky note, notes and Instagram photos.
+Everything on the site comes from [`js/data.js`](js/data.js): profile, photo, about, projects, experience, leadership, skills and CV content.
 
-- Photo widget: set `photo` to an image path, e.g. `assets/me.jpg`
-- Instagram grid: add pictures to `assets/insta/` and list them in `instagram.photos`
-- Project pages show the README copies in `assets/readmes/` (GitHub versions are used when newer)
-- Resume download: set `resumeFile`, e.g. `assets/resume.pdf`  (remake it from the Resume window after edits)
+- Photo: set `photo` to an image path, e.g. `assets/me-running.jpg`
+- Project pages show the README copies in `assets/readmes/`
 
 ## Role versions
 
@@ -22,7 +18,7 @@ Everything on the site comes from [`js/data.js`](js/data.js): profile, projects,
 
 ## CVs
 
-- Run `node tools/make-cvs.cjs` after editing CV content in [`js/data.js`](js/data.js). It prints the PM CV and the Founder's Office CV to `assets/` with Microsoft Edge.
+- Run `node tools/make-cvs.cjs` after editing CV content in [`js/data.js`](js/data.js). It prints the PM CV and the Founder's Office CV to `assets/` with Microsoft Edge, using the layout in [`tools/cv-template.cjs`](tools/cv-template.cjs).
 
 ## Run locally
 
