@@ -7,7 +7,7 @@ window.PROFILE = {
   initials: "VS",
   title: "Founder's Office · Product & Operations",
   location: "Nashik, Maharashtra",
-  email: "virajsangale12@gmail.com",
+  email: "virajsangle2019@gmail.com",
   avatar: "",                 // e.g. "assets/avatar.jpg" — leave empty to show initials
   photo: "",                  // desktop photo widget, e.g. "assets/me.jpg" — empty shows a placeholder
   status: "Open to work",
@@ -162,16 +162,16 @@ window.PROFILE = {
 
   leadership: [
     {
-      role: "Coordinator",
-      org: "Nashik Innovators' Club & Kumbhathon Buildthon",
-      period: "Kumbh Mela 2027",
-      points: ["Coordinated a 2-day (1.0) and 3-day (2.0) buildthon with 200+ participants, guiding seven sustainability-focused teams alongside entrepreneurs, designers and industry mentors"],
-    },
-    {
       role: "Founding Member & Race Director",
       org: "DTBM, Nashik's largest run club",
       period: "Ongoing",
       points: ["Race Director for flagship events and weekly runs, partnering with brands such as Starbucks, Fast & Up, Zostel and Sweetmate", "Half marathon (21.1 km) and 30 km trail run finisher, training for a full marathon"],
+    },
+    {
+      role: "Coordinator",
+      org: "Nashik Innovators' Club & Kumbhathon Buildthon",
+      period: "Kumbh Mela 2027",
+      points: ["Coordinated a 2-day (1.0) and 3-day (2.0) buildthon with 200+ participants, guiding seven sustainability-focused teams alongside entrepreneurs, designers and industry mentors"],
     },
   ],
 
