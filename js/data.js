@@ -9,7 +9,8 @@ window.PROFILE = {
   location: "Nashik, Maharashtra",
   email: "virajsangle2019@gmail.com",
   avatar: "",                 // e.g. "assets/avatar.jpg" — leave empty to show initials
-  photo: "",                  // desktop photo widget, e.g. "assets/me.jpg" — empty shows a placeholder
+  photo: "assets/me-running.jpg", // shown next to the intro on the main site, and in the Mac-style photo widget
+  about: "I started at Datachamps as the CEO's extension and grew into owning product: a finance app now used by paying clients, and three internal platforms. I like turning messy problems into plans, PRDs and working prototypes. Outside work, I'm usually out on a run.",
   status: "Open to work",
   links: {
     github: "https://github.com/virajsangale10",

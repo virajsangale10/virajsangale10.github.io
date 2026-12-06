@@ -37,10 +37,6 @@
   };
 
   /* ---------- Hero ---------- */
-  const noteHTML = cls => `<div class="note ${cls}">
-      <p class="hand">${esc(P.sticky.title)}</p>
-      ${P.sticky.lines.map(l => `<p>${esc(l)}</p>`).join('')}
-    </div>`;
   $('#home').innerHTML = `
     <div class="hero-main">
       <p class="hand">hi, I'm</p>
@@ -53,7 +49,12 @@
         <a class="btn big" href="#contact">Say hi</a>
       </div>
     </div>
-    ${noteHTML('hero-note')}`;
+    <aside class="hero-side">
+      ${P.photo ? `<figure class="photo"><img src="${esc(url(P.photo))}" alt="${esc(P.name)} running" loading="eager"></figure>` : ''}
+      ${P.about ? `<div class="about"><p class="kicker">About me</p><p>${esc(P.about)}</p></div>` : ''}
+    </aside>`;
+  // If the photo can't load, hide its frame instead of showing a broken image
+  document.querySelectorAll('.photo img').forEach(img => img.addEventListener('error', () => img.closest('.photo').remove()));
   $('#top-cv').href = CV;
 
   $('#stats').innerHTML = STATS.map(([n, t]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('');
@@ -91,7 +92,6 @@
   /* ---------- Off the clock ---------- */
   const lead = P.leadership || [];
   $('#off').innerHTML = `
-    ${noteHTML('off-note')}
     ${lead.map(e => `<div class="off-card"><b>${esc(e.org)}</b><span class="job-org">${esc(e.role)}</span><p>${esc(e.points.join('. '))}.</p></div>`).join('')}
     ${P.instagram?.url ? `<a class="btn big ig" href="${esc(P.instagram.url)}" target="_blank" rel="noopener">See the runs on @${esc(P.instagram.handle)}</a>` : ''}`;
 
