@@ -20,6 +20,10 @@ Everything on the site comes from [`js/data.js`](js/data.js): profile, projects,
 - `/p/` is the product version and `/c/` is the Founder's Office version. Their wording is in `versions` in [`js/data.js`](js/data.js).
 - After changing `index.html`, run `node tools/make-versions.cjs` to remake `p/` and `c/`.
 
+## CVs
+
+- Run `node tools/make-cvs.cjs` after editing CV content in [`js/data.js`](js/data.js). It prints the PM CV and the Founder's Office CV to `assets/` with Microsoft Edge.
+
 ## Run locally
 
 ```

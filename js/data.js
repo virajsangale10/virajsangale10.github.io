@@ -8,6 +8,7 @@ window.PROFILE = {
   title: "Founder's Office · Product & Operations",
   location: "Nashik, Maharashtra",
   email: "virajsangle2019@gmail.com",
+  phone: "+91 7796518137",            // shown on the CVs
   avatar: "",                 // e.g. "assets/avatar.jpg" — leave empty to show initials
   photo: "assets/me-running.jpg", // shown next to the intro on the main site, and in the Mac-style photo widget
   about: "I started at Datachamps as the CEO's extension and grew into owning product: a finance app now used by paying clients, and three internal platforms. I like turning messy problems into plans, PRDs and working prototypes. Outside work, I'm usually out on a run.",
@@ -226,8 +227,28 @@ window.PROFILE = {
         Execution: ["Cross-functional Execution", "SOPs", "Stakeholder Management", "Client & Vendor Management", "Process Improvement", "PRDs"],
         Tools: ["SQL", "Python", "Data Analysis", "Figma", "Google Workspace", "Microsoft Office"],
       },
-      // No Founder's Office CV online yet (the one in JOB PLAN has your phone number), so this uses the PM CV
-      resumeFile: "assets/Viraj_Sangale_Product_Manager_CV.pdf",
+      resumeFile: "assets/Viraj_Sangale_Founders_Office_CV.pdf",
+      // The Founder's Office CV (tools/make-cvs.cjs prints it to the PDF above)
+      resume: {
+        headline: "Founder's Office · Strategy & Operations",
+        summary: "Founder's Office professional with almost two years of working directly with the CEO at Datachamps, across product, operations and strategy. Led product for a finance app now used by external clients. Co-founded a startup and led its go-to-market.",
+        points: {
+          "Datachamps Pvt Ltd · Nashik": [
+            "Started as a direct extension of the CEO; within months grew from cross-functional execution into owning product management across product, operations and strategy.",
+            "Led product for Monthly Close, a financial app with GST and cash reconciliation engines; external clients now use Monthly Close and the ticketing app, with efficiency up 30% or more.",
+            "Built scalable SOPs and workflows that turned CEO-level vision into repeatable product systems, removing dependency on any single individual.",
+            "Used data analysis to find root causes across HR, training and project management and cut manual overhead by 50–60%.",
+            "Bridged business and engineering: translated needs into PRDs and trade-off decisions, working across engineering, operations, finance and compliance-sensitive workflows.",
+            "Acted as product manager for three internal platforms (HRM, LMS, project tracking): user discovery, requirements, prioritization, scoping, roadmap, launch and outcome tracking.",
+            "Launched, measured and iterated: ran post-launch feedback loops with stakeholders to improve adoption, usability and workflows.",
+            "Prototyped and built products hands-on with React, FastAPI and Python, including a RAG system.",
+          ],
+        },
+        projectsTitle: "Project",
+        projects: [
+          { name: "CreditDesk", link: "virajsangale10.github.io/creditdesk", text: "pricing strategy tool. Compares pricing plans across 300 synthetic accounts to show margin impact and which customers gain or lose." },
+        ],
+      },
     },
   },
 

@@ -443,16 +443,16 @@ const RESUME_CSS = `
 @media print{@page{size:A4;margin:0}body{margin:0}.page{box-shadow:none;width:210mm;min-height:0;--z:1.28;box-sizing:border-box}}`;
 document.head.insertAdjacentHTML('beforeend', `<style>${RESUME_CSS}</style>`);
 
-function resumeHTML() {
-  const R = P.resume;
+// R: which CV (P.resume is the PM CV; versions.cos.resume is the Founder's Office CV)
+function resumeHTML(R = P.resume) {
   const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
-  const contact = [esc(P.location), link('mailto:' + P.email, P.email), ...[P.links.linkedin, P.links.github].filter(Boolean).map(u => link(u, shortUrl(u)))].join(' | ');
+  const contact = [esc(P.location), ...(P.phone ? [link('tel:' + P.phone.replace(/\s/g, ''), P.phone)] : []), link('mailto:' + P.email, P.email), ...[P.links.linkedin, P.links.github].filter(Boolean).map(u => link(u, shortUrl(u)))].join(' | ');
   const list = pts => `<ul>${(pts || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
   return `<h1>${esc(P.name)}</h1><div class="r-title">${esc(R.headline)}</div><div class="r-contact">${contact}</div>
     <h2>Professional summary</h2><p>${esc(R.summary)}</p>
-    <h2>Work experience</h2>${P.experience.filter(e => !e.hideOnResume).map(e => `<div class="r-item"><div class="r-row"><b>${esc(e.org)}</b><span>${esc(e.period)}</span></div><div class="r-role">${esc(e.role)}</div>${list(e.resumePoints || e.points)}</div>`).join('')}
-    <h2>Product projects</h2><ul>${R.projects.map(p => `<li><b>${esc(p.name)}</b> (${link('https://' + p.link + '/', p.link)}): ${esc(p.text)}</li>`).join('')}</ul>
-    <h2>Skills</h2>${Object.entries(P.skills).map(([c, l]) => `<div><b>${esc(c)}:</b> ${esc(l.join(', '))}</div>`).join('')}
+    <h2>Work experience</h2>${P.experience.filter(e => !e.hideOnResume).map(e => `<div class="r-item"><div class="r-row"><b>${esc(e.org)}</b><span>${esc(e.period)}</span></div><div class="r-role">${esc(e.role)}</div>${list((R.points && R.points[e.org]) || e.resumePoints || e.points)}</div>`).join('')}
+    <h2>${esc(R.projectsTitle || 'Product projects')}</h2><ul>${R.projects.map(p => `<li><b>${esc(p.name)}</b> (${link('https://' + p.link + '/', p.link)}): ${esc(p.text)}</li>`).join('')}</ul>
+    <h2>Skills</h2>${Object.entries(R.skills || P.skills).map(([c, l]) => `<div><b>${esc(c)}:</b> ${esc(l.join(', '))}</div>`).join('')}
     <h2>Leadership &amp; extracurricular</h2><ul>${P.leadership.map(e => `<li><b>${esc(e.org)}</b> (${esc(e.role)}): ${esc(e.points.join('. '))}.</li>`).join('')}</ul>
     <h2>Education</h2>${P.education.map(e => `<div class="r-row"><div><b>${esc(e.degree)}</b>, ${esc(e.school)}</div><span>${esc(e.period)}</span></div>`).join('')}`;
 }
