@@ -20,7 +20,7 @@ window.PROFILE = {
     url: "https://www.instagram.com/viraj.logs/",
   },
   bio: "Founder's Office operator at Datachamps, working directly with the CEO for close to two years. I take ambiguous problems, break them into plans with owners and dates, and see them through to shipped outcomes, including three internal platforms. I'd rather build systems than play the hero, and I'm hands-on enough to prototype a solution myself when that's the fastest way to a decision.",
-  resumeFile: "assets/Viraj_Sangale_Product_Manager_CV.pdf", // made by tools/make-cvs.cjs; remake it after CV edits
+  resumeFile: "assets/Viraj_Sangale_CV.pdf", // general CV; the CV PDFs are exported from Word
 
   // Each project opens its README ("readme" is the copy kept in this site).
   projects: [
@@ -62,16 +62,6 @@ window.PROFILE = {
     },
   ],
 
-  // Resume window and PDF (experience, skills, leadership and education below are shared)
-  resume: {
-    headline: "Product Management",
-    summary: "Product builder who owns 0-to-1 products end-to-end at Datachamps: understanding users, writing requirements, prioritizing, building hands-on, launching and iterating. Led product for a finance app now used by external clients, and managed three internal platforms.",
-    projects: [
-      { name: "CreditDesk", link: "virajsangale10.github.io/creditdesk", text: "pricing tool for AI products. A staged rollout cut simulated surprise bills from 22 accounts to 0. PRD, working app and 64 tests; synthetic data." },
-      { name: "Upstream", link: "virajsangale10.github.io/upstream", text: "checks pay changes against labour law as they are entered. Caught 32 of 32 planted errors, against 30 for a simple checker. PRD, working app and 56 tests; synthetic data." },
-      { name: "BatchLens", link: "virajsangale10.github.io/batchlens", text: "prototype that shows pharma reviewers only the 4 problem entries out of 42. PRD and SQL rules; synthetic data, scripted agent." },
-    ],
-  },
 
   skills: {
     Product: ["0-to-1 Product Development", "PRDs & Requirements", "Roadmapping", "Prioritization", "User Research", "Design Thinking", "GTM Strategy"],
@@ -87,17 +77,6 @@ window.PROFILE = {
       points: [
         "Started as a direct extension of the CEO; within months grew from cross-functional execution into owning product management across product, operations and strategy.",
         "Led product for a financial app with GST and cash reconciliation engines; external clients now use it and the ticketing app, with efficiency up 30% or more.",
-        "Acted as product manager for three internal platforms (HRM, LMS, project tracking): user discovery, requirements, prioritization, scoping, roadmap, launch and outcome tracking.",
-        "Used data analysis to find root causes across HR, training and project management and cut manual overhead by 50–60%.",
-        "Translated needs into PRDs and trade-off decisions, working across engineering, operations, finance and compliance-sensitive workflows.",
-        "Ran post-launch feedback loops with stakeholders to improve adoption, usability and workflows.",
-        "Prototyped and built products hands-on with React, FastAPI and Python, including a RAG system.",
-        "Built SOPs and workflows that turned CEO-level vision into repeatable product systems, removing dependency on any single individual.",
-      ],
-      // The CV names Monthly Close; the portfolio pages above do not
-      resumePoints: [
-        "Started as a direct extension of the CEO; within months grew from cross-functional execution into owning product management across product, operations and strategy.",
-        "Led product for Monthly Close, a financial app with GST and cash reconciliation engines; external clients now use Monthly Close and the ticketing app, with efficiency up 30% or more.",
         "Acted as product manager for three internal platforms (HRM, LMS, project tracking): user discovery, requirements, prioritization, scoping, roadmap, launch and outcome tracking.",
         "Used data analysis to find root causes across HR, training and project management and cut manual overhead by 50–60%.",
         "Translated needs into PRDs and trade-off decisions, working across engineering, operations, finance and compliance-sensitive workflows.",
@@ -199,27 +178,6 @@ window.PROFILE = {
         Tools: ["SQL", "Python", "Data Analysis", "Figma", "Google Workspace", "Microsoft Office"],
       },
       resumeFile: "assets/Viraj_Sangale_Founders_Office_CV.pdf",
-      // The Founder's Office CV (tools/make-cvs.cjs prints it to the PDF above)
-      resume: {
-        headline: "Founder's Office · Strategy & Operations",
-        summary: "Founder's Office professional with almost two years of working directly with the CEO at Datachamps, across product, operations and strategy. Led product for a finance app now used by external clients. Co-founded a startup and led its go-to-market.",
-        points: {
-          "Datachamps Pvt Ltd · Nashik": [
-            "Started as a direct extension of the CEO; within months grew from cross-functional execution into owning product management across product, operations and strategy.",
-            "Led product for Monthly Close, a financial app with GST and cash reconciliation engines; external clients now use Monthly Close and the ticketing app, with efficiency up 30% or more.",
-            "Built scalable SOPs and workflows that turned CEO-level vision into repeatable product systems, removing dependency on any single individual.",
-            "Used data analysis to find root causes across HR, training and project management and cut manual overhead by 50–60%.",
-            "Bridged business and engineering: translated needs into PRDs and trade-off decisions, working across engineering, operations, finance and compliance-sensitive workflows.",
-            "Acted as product manager for three internal platforms (HRM, LMS, project tracking): user discovery, requirements, prioritization, scoping, roadmap, launch and outcome tracking.",
-            "Launched, measured and iterated: ran post-launch feedback loops with stakeholders to improve adoption, usability and workflows.",
-            "Prototyped and built products hands-on with React, FastAPI and Python, including a RAG system.",
-          ],
-        },
-        projectsTitle: "Project",
-        projects: [
-          { name: "CreditDesk", link: "virajsangale10.github.io/creditdesk", text: "pricing strategy tool. Compares pricing plans across 300 synthetic accounts to show margin impact and which customers gain or lose." },
-        ],
-      },
     },
   },
 };

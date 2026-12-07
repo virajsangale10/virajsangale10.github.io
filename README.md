@@ -18,7 +18,13 @@ Everything on the site comes from [`js/data.js`](js/data.js): profile, photo, ab
 
 ## CVs
 
-- Run `node tools/make-cvs.cjs` after editing CV content in [`js/data.js`](js/data.js). It prints the PM CV and the Founder's Office CV to `assets/` with Microsoft Edge, using the layout in [`tools/cv-template.cjs`](tools/cv-template.cjs).
+Each version links its own PDF, exported from Word:
+
+- Main site: `assets/Viraj_Sangale_CV.pdf`
+- `/p/`: `assets/Viraj_Sangale_Product_Manager_CV.pdf`
+- `/c/`: `assets/Viraj_Sangale_Founders_Office_CV.pdf`
+
+To change a CV, edit the Word file, save it as PDF and replace the file in `assets/`.
 
 ## Run locally
 
