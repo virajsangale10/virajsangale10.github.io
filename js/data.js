@@ -153,7 +153,7 @@ window.PROFILE = {
         ["Build hands-on", "Prototype in React, FastAPI and Python when that is the fastest way to a decision."],
         ["Launch and iterate", "Ship, track adoption and usability, and feed it into the next release."],
       ],
-      resumeFile: "assets/Viraj_Sangale_Product_Manager_CV.pdf",
+      resumeFile: "assets/Viraj_Sangale_CV_PM.pdf",
     },
     cos: {
       title: "Founder's Office · Strategy & Operations",
