@@ -21,7 +21,7 @@ Everything on the site comes from [`js/data.js`](js/data.js): profile, photo, ab
 Each version links its own PDF, exported from Word:
 
 - Main site: `assets/Viraj_Sangale_CV.pdf`
-- `/p/`: `assets/Viraj_Sangale_Product_Manager_CV.pdf`
+- `/p/`: `assets/Viraj_Sangale_CV_PM.pdf`
 - `/c/`: `assets/Viraj_Sangale_Founders_Office_CV.pdf`
 
 To change a CV, edit the Word file, save it as PDF and replace the file in `assets/`.
