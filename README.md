@@ -1,16 +1,16 @@
 # Viraj Sangale — Portfolio
 
-A running-themed portfolio that works on phones and laptops: projects with their READMEs, experience, and a downloadable CV.
+A one-page portfolio for hiring managers and founders: proof first, short case studies, experience and a CV. Works on phones and laptops.
 
 **Live:** https://virajsangale10.github.io/
 
 ## Edit the content
 
-Everything on the site comes from [`js/data.js`](js/data.js): profile, photo, about, projects, experience, leadership, skills and CV content.
+Everything on the site comes from [`js/data.js`](js/data.js).
 
-- Photo: set `photo` to an image path, e.g. `assets/me-running.jpg`
-- Project pages show the README copies in `assets/readmes/`
-- Project screenshots are in `assets/shots/` (3:2, set with `shot`)
+- `lead` is the main case study; `projects` are the three cards and their 1-minute case studies.
+- Lines called `todo` are reminders. They only show when `window.SITE_PREVIEW` is set, never on the live site.
+- `assets/share.jpg` is the picture shown when the link is shared. Its text is part of the image, so remake it if the headline changes.
 
 ## Role versions
 
@@ -27,9 +27,9 @@ Each version links its own PDF, exported from Word:
 
 To change a CV, edit the Word file, save it as PDF and replace the file in `assets/`.
 
-## Animations
+## Motion
 
-The motion is in [`js/motion.js`](js/motion.js): a trail map that calms into track lanes, and a runner who covers 21.1 km from the top of the page to the bottom. It uses [GSAP](https://gsap.com/) (free, [standard license](https://gsap.com/standard-license)) and [Lenis](https://github.com/darkroomengineering/lenis) (MIT). Their files are in `js/vendor/`, so there is nothing to install. Visitors who ask their device for reduced motion get the plain page.
+One moment only: a runner crosses the finish line above "Let's talk" ([`js/finish.js`](js/finish.js)). Visitors who ask their device for reduced motion see the runner already finished.
 
 ## Run locally
 

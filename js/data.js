@@ -1,186 +1,172 @@
 /* ============================================================
    YOUR PROFILE — edit everything in this file.
    The whole site is generated from this data.
+   Lines called "todo" only show in the private preview, never on the live site.
    ============================================================ */
 window.PROFILE = {
   name: "Viraj Sangale",
   title: "Founder's Office · Product & Operations",
-  location: "Nashik, Maharashtra",
   email: "virajsangle2019@gmail.com",
-  phone: "+91 7796518137",            // shown on the CVs and in Contact
-  photo: "assets/me-running.jpg",     // shown next to the intro
-  about: "I started at Datachamps as the CEO's extension and grew into owning product: a finance app now used by paying clients, and three internal platforms. I like turning messy problems into plans, PRDs and working prototypes. Outside work, I'm usually out on a run.",
-  status: "Open to work",
-  links: {
-    github: "https://github.com/virajsangale10",
-    linkedin: "https://www.linkedin.com/in/viraj-sangale-4a5597210",
-  },
-  instagram: {
-    handle: "viraj.logs",
-    url: "https://www.instagram.com/viraj.logs/",
-  },
-  bio: "Founder's Office operator at Datachamps, working directly with the CEO for close to two years. I take ambiguous problems, break them into plans with owners and dates, and see them through to shipped outcomes, including three internal platforms. I'd rather build systems than play the hero, and I'm hands-on enough to prototype a solution myself when that's the fastest way to a decision.",
-  resumeFile: "assets/Viraj_Sangale_CV.pdf", // general CV; the CV PDFs are exported from Word
+  phone: "+91 7796518137",
+  linkedin: "https://www.linkedin.com/in/viraj-sangale-4a5597210",
+  github: "https://github.com/virajsangale10",
+  instagram: { handle: "viraj.logs", url: "https://www.instagram.com/viraj.logs/" },
+  photo: "assets/me-running.jpg",
+  resumeFile: "assets/Viraj_Sangale_CV.pdf",
 
-  // Each project opens its README ("readme" is the copy kept in this site).
+  // First screen
+  headline: "I turn a CEO's messy problems into products people pay for.",
+  intro: "Founder's Office and product at Datachamps. I led a finance app that paying clients now use, and cut manual work by 50–60% across three internal platforms.",
+  stats: [
+    ["2", "products I led that external clients now use"],
+    ["50–60%", "less manual work across HR, training and projects"],
+    ["30%+", "higher efficiency for clients on those products"],
+  ],
+  statsTodo: "Say what the 30% and 50–60% measured, with a before and after. An interviewer will ask.",
+
+  // The lead case study
+  lead: {
+    id: "monthly-close",
+    name: "Monthly Close",
+    for: "Finance app, used by paying external clients",
+    line: "GST, TDS and cash reconciliation in one app.",
+    lanes: ["GST", "TDS", "Cash"],
+    done: "Month closed",
+    parts: [
+      ["The problem", "Finance work was eating hours. I sat with the finance team to see where those hours went."],
+      ["My role", "I led product. I wrote the PRDs, mapped the flows and edge cases, and built parts of the app in React, FastAPI and Python."],
+      ["The result", "Paying clients now use it alongside our ticketing app, with efficiency up 30% or more. I kept improving it after launch."],
+    ],
+    todo: "Add two decisions you made and what you rejected, the number of clients, and a blurred or redrawn screen.",
+  },
+
+  platformsTitle: "Three internal platforms, from first interview to launch",
+  platformsIntro: "Together they cut manual work across HR, training and projects by 50–60%.",
+  platforms: [
+    ["HR platform", "Leave, onboarding, offboarding and policy sign-offs, plus a chatbot that answers employees' questions from company policies."],
+    ["Learning platform", "AI-powered training with points and rewards. I set the roadmap and tracked KPIs after launch."],
+    ["Project tracking", "The app teams use to follow their projects, with features prioritized from user feedback."],
+  ],
+  quote: null, // e.g. { text: "…", name: "…", role: "CEO, Datachamps" }
+  quoteTodo: "Add one line from your CEO or a client, with their name and permission.",
+
+  // Self-initiated products. The card shows the problem and one decision; the rest opens on click.
   projects: [
-    {
-      id: "creditdesk",
-      name: "CreditDesk",
-      year: "2026",
-      tagline: "The central bank for your AI credits.",
-      live: "https://virajsangale10.github.io/creditdesk/",
-      code: "https://github.com/virajsangale10/creditdesk",
-      shot: "assets/shots/creditdesk.webp", // screenshot on the project card (3:2)
-      readme: "assets/readmes/creditdesk.md",
-    },
     {
       id: "upstream",
       name: "Upstream",
-      year: "2026",
-      tagline: "Fix payroll at the source, not on payday.",
+      for: "For HR and payroll teams",
+      line: "Catches payroll mistakes when a raise is entered, not on payday.",
+      shot: "assets/shots/upstream.webp",
       live: "https://virajsangale10.github.io/upstream/",
       code: "https://github.com/virajsangale10/upstream",
-      shot: "assets/shots/upstream.webp",
-      readme: "assets/readmes/upstream.md",
+      problem: "Payroll errors often start upstream, when a manager enters a raise or HR sets up a new hire. They get found days before payday, or after it. The people who made the entry never hear about it.",
+      role: "Self-initiated. I researched the problem, wrote the PRD and designed the screens in Figma.",
+      decisions: [
+        ["Check at the moment of entry", "The person making the change can still fix it, instead of payroll repairing it later."],
+        ["Alert only when a raise makes the pay gap worse", "The simpler rule flags every group over the 5% limit, even when the raise narrows the gap. False alarms teach managers to ignore alerts."],
+        ["Use the law in force on the raise's start date", "A simple check uses today's minimum wage, so it misses raises that start after the wage goes up."],
+      ],
+      result: "In testing it caught all 32 planted errors. A simple checker missed two and raised one false alarm.",
+      honest: "Working prototype on made-up company data, with real labour rules. Not legal advice, and not yet tested on real payroll.",
+    },
+    {
+      id: "creditdesk",
+      name: "CreditDesk",
+      for: "For companies that sell AI credits",
+      line: "Reprices AI credits without shocking customers.",
+      shot: "assets/shots/creditdesk.webp",
+      live: "https://virajsangale10.github.io/creditdesk/",
+      code: "https://github.com/virajsangale10/creditdesk",
+      problem: "AI companies sell credits, but the cost of running AI keeps changing. A price that made money in August can lose money by November. When teams finally raise it, customers get a bill they didn't expect.",
+      role: "Self-initiated. I wrote the PRD and the pricing rules.",
+      decisions: [
+        ["Offer a cheaper route next to every price rise", "In the demo, a price rise alone needs 50% more credits. Sending short queries to a cheaper model cuts that to 33%."],
+        ["Show who gets hurt before anyone approves", "The team sees which customers would pay over 20% more, and can phase the change in."],
+        ["Rules decide, AI only explains", "AI never changes a live price. A person approves every change."],
+      ],
+      result: "In the demo, a phased rollout takes customers with a shock bill from 22 to 0 at the same new price.",
+      honest: "Working prototype on 300 made-up accounts. It assumes nobody leaves after a price change, so real results would differ.",
     },
     {
       id: "batchlens",
       name: "BatchLens",
-      year: "2026",
-      tagline: "Review-by-exception batch release for pharma QA.",
+      for: "For pharma quality teams",
+      line: "Shows reviewers only what went wrong in a batch, and why.",
+      shot: "assets/shots/batchlens.webp",
       live: "https://virajsangale10.github.io/batchlens/",
       code: "https://github.com/virajsangale10/batchlens",
-      shot: "assets/shots/batchlens.webp",
-      readme: "assets/readmes/batchlens.md",
-    },
-    {
-      id: "datachamps",
-      name: "Datachamps Products",
-      year: "2025",
-      tagline: "A finance app, HRM, LMS and project tracking.",
-      live: "",
-      code: "",
-      words: ["Finance app", "HRM", "LMS", "Project tracking"], // shown when there is no screenshot
-      readme: "assets/readmes/datachamps.md",
+      problem: "A quality reviewer reads 300+ entries before releasing one batch of medicine, then checks several other systems to investigate anything odd.",
+      role: "Self-initiated. I wrote the PRD and designed the review flow.",
+      decisions: [
+        ["Show only the exceptions", "In the demo, 4 of 42 entries need a person. The other 38 passed the rules."],
+        ["Follow each cause to other batches", "One overdue temperature probe also affects a batch that has already been released."],
+        ["A named person always signs", "The assistant proposes. It never releases a batch, and every step goes into an audit trail."],
+      ],
+      result: "In the demo, four exceptions lead to three other affected batches that a single-batch review could miss.",
+      honest: "Prototype on made-up data. The rules and data checks are real, but the assistant's investigation in the demo is scripted.",
     },
   ],
 
-
-  skills: {
-    Product: ["0-to-1 Product Development", "PRDs & Requirements", "Roadmapping", "Prioritization", "User Research", "Design Thinking", "GTM Strategy"],
-    Technical: ["SQL", "Python", "FastAPI", "React", "TypeScript", "Figma", "RAG / LLM Applications", "Data Analysis"],
-    "Working style": ["Cross-functional Execution", "Stakeholder Management", "Client & Vendor Management", "Process Improvement"],
-  },
-
   experience: [
     {
-      role: "Founder's Office / Junior Platform Engineer",
-      org: "Datachamps Pvt Ltd · Nashik",
+      role: "Founder's Office / Product Owner",
+      org: "Datachamps Pvt Ltd, Nashik",
       period: "Jan 2025 – Present",
       points: [
-        "Started as a direct extension of the CEO; within months grew from cross-functional execution into owning product management across product, operations and strategy.",
-        "Led product for a financial app with GST and cash reconciliation engines; external clients now use it and the ticketing app, with efficiency up 30% or more.",
-        "Acted as product manager for three internal platforms (HRM, LMS, project tracking): user discovery, requirements, prioritization, scoping, roadmap, launch and outcome tracking.",
-        "Used data analysis to find root causes across HR, training and project management and cut manual overhead by 50–60%.",
-        "Translated needs into PRDs and trade-off decisions, working across engineering, operations, finance and compliance-sensitive workflows.",
-        "Ran post-launch feedback loops with stakeholders to improve adoption, usability and workflows.",
-        "Prototyped and built products hands-on with React, FastAPI and Python, including a RAG system.",
-        "Built SOPs and workflows that turned CEO-level vision into repeatable product systems, removing dependency on any single individual.",
+        "Started as a direct extension of the CEO and grew into owning product, operations and strategy work.",
+        "Led ISO compliance end to end.",
+        "Wrote SOPs that turned the CEO's vision into systems that don't depend on one person.",
+        "Guide a junior team member, and make trade-off calls across engineering, finance and operations.",
       ],
     },
     {
       role: "Founding Member",
-      org: "OG Foods · Nashik",
-      period: "Jun 2024 – Sept 2024",
-      points: [
-        "Co-founded an early-stage street food startup; led GTM strategy, brand positioning and vendor acquisition (built from zero).",
-        "Applied Design Thinking and lean experimentation to test product-market fit, iterating from early user and vendor feedback.",
-      ],
+      org: "OG Foods, Nashik",
+      period: "Jun – Sep 2024",
+      points: ["Co-founded a street food startup. Led go-to-market, brand positioning and vendor acquisition from zero."],
     },
     {
       role: "Research Intern",
-      org: "WeKalp · Nashik",
+      org: "WeKalp, Nashik",
       period: "Nov 2023 – Jan 2024",
-      points: [
-        "Researched market opportunities in solar farming and renewable energy distribution for a TCS-incubated startup.",
-        "Contributed to business model development, investor-facing documentation, and outreach to farmers and industry stakeholders.",
-      ],
-    },
-    {
-      role: "Internship Trainee",
-      org: "Mercedes-Benz Silver Star · Nashik",
-      period: "Feb 2023",
-      hideOnResume: true,
-      points: ["Trained at an automotive workshop on engines and vehicle components"],
+      points: ["Researched solar farming and renewable energy markets for a TCS-incubated startup, and contributed to its business model and investor documents."],
     },
   ],
-
-  leadership: [
-    {
-      role: "Founding Member & Race Director",
-      org: "DTBM, Nashik's largest run club",
-      period: "Ongoing",
-      points: ["Race Director for flagship events and weekly runs, partnering with brands such as Starbucks, Fast & Up, Zostel and Sweetmate", "Half marathon (21.1 km) and 30 km trail run finisher, training for a full marathon"],
-    },
-    {
-      role: "Coordinator",
-      org: "Nashik Innovators' Club & Kumbhathon Buildthon",
-      period: "Kumbh Mela 2027",
-      points: ["Coordinated a 2-day (1.0) and 3-day (2.0) buildthon with 200+ participants, guiding seven sustainability-focused teams alongside entrepreneurs, designers and industry mentors"],
-    },
-  ],
-
+  experienceTodo: "Your old site said \"Junior Platform Engineer\". This uses the title on all three CVs. Confirm it's the one your employer would give.",
   education: [
-    { degree: "B.E. Mechanical Engineering", school: "MVP's KBTCOE, Nashik · SPPU · CGPA 7.3/10", period: "Jun 2024" },
-    { degree: "Diploma in Mechanical Engineering", school: "K K Wagh Polytechnic, Nashik · MSBTE · 91.95%", period: "Aug 2021" },
+    ["B.E. Mechanical Engineering", "MVP's KBTCOE, Nashik", "2024"],
+    ["Diploma in Mechanical Engineering, 91.95%", "K K Wagh Polytechnic, Nashik", "2021"],
+  ],
+  skills: ["PRDs", "User research", "Roadmapping", "Go-to-market", "SOPs", "Figma", "SQL", "Python", "FastAPI", "React", "TypeScript", "RAG / LLM apps"],
+
+  beyondTitle: "I organize people outside work too",
+  beyond: [
+    ["200+", "people at two buildathons", "Coordinated the Kumbhathon Buildthon and guided seven teams alongside entrepreneurs, designers and mentors."],
+    ["Race Director", "of Nashik's largest run club", "Founding member of DTBM. I run its flagship events, with partners such as Starbucks, Fast & Up and Zostel."],
+    ["21.1 km", "half marathon finisher", "Also finished a 30 km trail run. Now training for a full marathon."],
   ],
 
-  // Two extra versions of the main site, for sending to specific roles:
+  contactTitle: "Let's talk",
+  contactIntro: "I'm looking for Founder's Office, Chief of Staff and product roles. Based in Nashik, Maharashtra.",
+  contactTodo: "Add your notice period, and whether you'd relocate or work remotely.",
+
+  // Two extra versions, for sending to specific roles:
   //   /p/  → product roles      /c/  → Founder's Office / Chief of Staff roles
   // Anything not set here comes from the main data above.
   versions: {
     pm: {
-      title: "Product · 0-to-1 products, end to end",
-      intro: "Product builder who owns 0-to-1 products end-to-end: understanding users, writing requirements, prioritizing, building hands-on, launching and iterating.",
-      stats: [
-        ["30%+", "client efficiency on a finance app I led"],
-        ["3", "internal platforms I managed as PM"],
-        ["50–60%", "less manual work on those platforms"],
-        ["~2 yrs", "owning product at Datachamps"],
-      ],
-      projectOrder: ["creditdesk", "upstream", "batchlens", "datachamps"],
-      steps: [
-        ["Understand users", "Sit with the people doing the work and find where their hours go."],
-        ["Write the PRD", "Requirements, flows and edge cases, with trade-offs made with engineering."],
-        ["Prioritize", "Scope what matters first and plan the roadmap around it."],
-        ["Build hands-on", "Prototype in React, FastAPI and Python when that is the fastest way to a decision."],
-        ["Launch and iterate", "Ship, track adoption and usability, and feed it into the next release."],
-      ],
+      title: "Product Owner · 0-to-1 B2B products",
+      headline: "I take B2B products from first user interview to paying clients.",
+      intro: "Product owner at Datachamps. I led a finance app that external clients now pay for, launched three internal platforms, and build MVPs myself in React and FastAPI.",
+      contactIntro: "I'm looking for product roles, especially 0-to-1 work. Based in Nashik, Maharashtra.",
       resumeFile: "assets/Viraj_Sangale_CV_PM.pdf",
     },
     cos: {
       title: "Founder's Office · Strategy & Operations",
-      intro: "Founder's Office professional with almost two years of working directly with the CEO at Datachamps, across product, operations and strategy.",
-      stats: [
-        ["~2 yrs", "working directly with the CEO"],
-        ["50–60%", "less manual work after fixing root causes"],
-        ["30%+", "client efficiency on a finance app I led"],
-        ["200+", "buildthon participants I coordinated"],
-      ],
-      projectOrder: ["datachamps", "creditdesk", "upstream", "batchlens"],
-      steps: [
-        ["Take the CEO's list", "Pick up priorities across product, operations and strategy."],
-        ["Plan it", "Break each one into a plan with owners and dates."],
-        ["Align the teams", "Turn needs into decisions across engineering, ops and finance."],
-        ["Make it repeatable", "Build SOPs so execution never depends on one person."],
-        ["Review and improve", "Run feedback loops and feed the results into the next priorities."],
-      ],
-      skills: {
-        "Strategy & GTM": ["GTM Strategy", "Brand Positioning", "Market Research", "Business Model Development", "Pricing Analysis"],
-        Execution: ["Cross-functional Execution", "SOPs", "Stakeholder Management", "Client & Vendor Management", "Process Improvement", "PRDs"],
-        Tools: ["SQL", "Python", "Data Analysis", "Figma", "Google Workspace", "Microsoft Office"],
-      },
+      headline: "I turn a CEO's priorities into plans, systems and shipped products.",
+      intro: "Two years working directly with the CEO at Datachamps. I led a finance app that paying clients now use, ran ISO compliance end to end, and cut manual work by 50–60%.",
+      contactIntro: "I'm looking for Founder's Office and Chief of Staff roles. Based in Nashik, Maharashtra.",
       resumeFile: "assets/Viraj_Sangale_Founders_Office_CV.pdf",
     },
   },
