@@ -26,6 +26,10 @@ Each version links its own PDF, exported from Word:
 
 To change a CV, edit the Word file, save it as PDF and replace the file in `assets/`.
 
+## Animations
+
+The race-day animations are in [`js/motion.js`](js/motion.js) and use [GSAP](https://gsap.com/) (free, [standard license](https://gsap.com/standard-license)). Its files are in `js/vendor/`, so there is nothing to install. Visitors who ask their device for reduced motion get the plain page.
+
 ## Run locally
 
 ```

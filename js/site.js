@@ -110,6 +110,7 @@
 
   /* ---------- Project sheet (README) ---------- */
   const sheet = $('#sheet'), body = $('#sheet-body'), scrim = $('#scrim');
+  let readAt = 0; // where the page was when the project opened
   async function openSheet(id, push = true) {
     const p = P.projects.find(x => x.id === id);
     if (!p) return;
@@ -121,6 +122,7 @@
         ${p.code ? `<a class="btn big" href="${esc(p.code)}" target="_blank" rel="noopener">${ICON.code}GitHub repo</a>` : ''}
       </div>` : ''}
       <div class="md"><p>Loading…</p></div>`;
+    if (sheet.hidden) readAt = scrollY;
     sheet.hidden = false;
     scrim.hidden = false;
     requestAnimationFrame(() => { sheet.classList.add('open'); scrim.classList.add('open'); });
@@ -151,6 +153,9 @@
   $('#sheet-x').onclick = () => closeSheet(false);
   scrim.onclick = () => closeSheet(false);
   addEventListener('popstate', e => { e.state && e.state.sheet ? openSheet(e.state.sheet, false) : closeSheet(true); });
+  // Going back to a URL like /#work makes the browser jump to that section: return to where the reader was
+  const stay = () => scrollTo({ top: readAt, behavior: 'instant' });
+  addEventListener('popstate', e => { if (!sheet.hidden && !(e.state && e.state.sheet)) { stay(); requestAnimationFrame(stay); } });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(false); });
   // Links like /#creditdesk open that project
   const fromHash = () => {
@@ -175,7 +180,8 @@
   addEventListener('scroll', setTab, { passive: true });
   setTab();
 
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Simple fade-in, only used if the GSAP animations (js/motion.js) can't run
+  if (!window.gsap && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.sec h2, .cp, .steps li, .job, .edu, .off > *, .c-row, .stat').forEach(el => { el.classList.add('rv'); io.observe(el); });
   }
