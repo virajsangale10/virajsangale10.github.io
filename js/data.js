@@ -31,6 +31,7 @@ window.PROFILE = {
       tagline: "The central bank for your AI credits.",
       live: "https://virajsangale10.github.io/creditdesk/",
       code: "https://github.com/virajsangale10/creditdesk",
+      shot: "assets/shots/creditdesk.webp", // screenshot on the project card (3:2)
       readme: "assets/readmes/creditdesk.md",
     },
     {
@@ -40,6 +41,7 @@ window.PROFILE = {
       tagline: "Fix payroll at the source, not on payday.",
       live: "https://virajsangale10.github.io/upstream/",
       code: "https://github.com/virajsangale10/upstream",
+      shot: "assets/shots/upstream.webp",
       readme: "assets/readmes/upstream.md",
     },
     {
@@ -49,6 +51,7 @@ window.PROFILE = {
       tagline: "Review-by-exception batch release for pharma QA.",
       live: "https://virajsangale10.github.io/batchlens/",
       code: "https://github.com/virajsangale10/batchlens",
+      shot: "assets/shots/batchlens.webp",
       readme: "assets/readmes/batchlens.md",
     },
     {
@@ -58,6 +61,7 @@ window.PROFILE = {
       tagline: "A finance app, HRM, LMS and project tracking.",
       live: "",
       code: "",
+      words: ["Finance app", "HRM", "LMS", "Project tracking"], // shown when there is no screenshot
       readme: "assets/readmes/datachamps.md",
     },
   ],

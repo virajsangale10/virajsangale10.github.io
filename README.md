@@ -10,6 +10,7 @@ Everything on the site comes from [`js/data.js`](js/data.js): profile, photo, ab
 
 - Photo: set `photo` to an image path, e.g. `assets/me-running.jpg`
 - Project pages show the README copies in `assets/readmes/`
+- Project screenshots are in `assets/shots/` (3:2, set with `shot`)
 
 ## Role versions
 
@@ -28,7 +29,7 @@ To change a CV, edit the Word file, save it as PDF and replace the file in `asse
 
 ## Animations
 
-The race-day animations are in [`js/motion.js`](js/motion.js) and use [GSAP](https://gsap.com/) (free, [standard license](https://gsap.com/standard-license)). Its files are in `js/vendor/`, so there is nothing to install. Visitors who ask their device for reduced motion get the plain page.
+The motion is in [`js/motion.js`](js/motion.js): a trail map that calms into track lanes, and a runner who covers 21.1 km from the top of the page to the bottom. It uses [GSAP](https://gsap.com/) (free, [standard license](https://gsap.com/standard-license)) and [Lenis](https://github.com/darkroomengineering/lenis) (MIT). Their files are in `js/vendor/`, so there is nothing to install. Visitors who ask their device for reduced motion get the plain page.
 
 ## Run locally
 

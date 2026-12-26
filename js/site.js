@@ -37,21 +37,21 @@
 
   /* ---------- Hero ---------- */
   $('#home').innerHTML = `
-    <div class="hero-main">
+    <div class="hero-top">
       <p class="hand">hi, I'm</p>
-      <h1>${esc(first)} <span>${esc(P.name.split(' ').slice(1).join(' '))}</span></h1>
+      <div class="status"><i></i>${esc(P.status)}</div>
+    </div>
+    <h1><span class="l">${esc(first)}</span> <span class="l out">${esc(P.name.split(' ').slice(1).join(' '))}</span></h1>
+    <div class="hero-main">
       <p class="hero-role">${esc(V.title || P.title)}</p>
       <p class="hero-bio">${esc(V.intro || P.bio.split(/(?<=\.)\s/)[0])}</p>
-      <div class="status"><i></i>${esc(P.status)}</div>
       <div class="cta">
         <a class="btn big primary" href="#work">See my work</a>
         <a class="btn big" href="#contact">Say hi</a>
       </div>
     </div>
-    <aside class="hero-side">
-      ${P.photo ? `<figure class="photo"><img src="${esc(url(P.photo))}" alt="${esc(P.name)} running" loading="eager"></figure>` : ''}
-      ${P.about ? `<div class="about"><p class="kicker">About me</p><p>${esc(P.about)}</p></div>` : ''}
-    </aside>`;
+    ${P.photo ? `<figure class="photo"><img src="${esc(url(P.photo))}" alt="${esc(P.name)} running" loading="eager"></figure>` : ''}`;
+  $('#about').textContent = P.about || '';
   // If the photo can't load, hide its frame instead of showing a broken image
   document.querySelectorAll('.photo img').forEach(img => img.addEventListener('error', () => img.closest('.photo').remove()));
   $('#top-cv').href = CV;
@@ -60,19 +60,20 @@
 
   /* ---------- Projects ---------- */
   $('#route').innerHTML = PROJECTS.map((p, i) => `
-    <article class="cp" style="--c:${['#ff5b1f', '#2f6bff', '#0e9f8c', '#8b5cf6'][i % 4]}">
-      <div class="cp-km">KM ${String(i + 1).padStart(2, '0')}</div>
-      <div class="cp-card">
-        <button class="cp-main" data-open="${esc(p.id)}" aria-label="Read about ${esc(p.name)}">
-          <span class="cp-year">${esc(p.year)}</span>
-          <h3>${esc(p.name)}</h3>
-          <p>${esc(p.tagline)}</p>
-          <span class="cp-more">Read the story →</span>
-        </button>
+    <article class="cp">
+      <button class="cp-shot" data-open="${esc(p.id)}" aria-hidden="true" tabindex="-1">
+        ${p.shot ? `<img src="${esc(url(p.shot))}" alt="" width="1500" height="1000" loading="lazy">`
+          : `<span class="cp-words">${(p.words || [p.name]).map(w => `<span>${esc(w)}</span>`).join('')}</span>`}
+      </button>
+      <div class="cp-text">
+        <p class="cp-km">KM ${String(i + 1).padStart(2, '0')}<span>${esc(p.year)}</span></p>
+        <h3>${esc(p.name)}</h3>
+        <p class="cp-tag">${esc(p.tagline)}</p>
+        <button class="cp-more" data-open="${esc(p.id)}" aria-label="Read the story of ${esc(p.name)}">Read the story <i aria-hidden="true">→</i></button>
         ${p.live || p.code ? `<div class="cp-links">
           ${p.live ? `<a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener">${ICON.demo}Live demo</a>` : ''}
           ${p.code ? `<a class="btn" href="${esc(p.code)}" target="_blank" rel="noopener">${ICON.code}Code</a>` : ''}
-        </div>` : '<div class="cp-links"><span class="cp-note">Company work · no public demo</span></div>'}
+        </div>` : '<p class="cp-note">Company work · no public demo</p>'}
       </div>
     </article>`).join('');
 
@@ -183,6 +184,6 @@
   // Simple fade-in, only used if the GSAP animations (js/motion.js) can't run
   if (!window.gsap && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.sec h2, .cp, .steps li, .job, .edu, .off > *, .c-row, .stat').forEach(el => { el.classList.add('rv'); io.observe(el); });
+    document.querySelectorAll('.sec h2, .cp, .steps li, .job, .edu, .sk, .off > *, .c-row, .stat').forEach(el => { el.classList.add('rv'); io.observe(el); });
   }
 })();
