@@ -1,6 +1,6 @@
 # Viraj Sangale — Portfolio
 
-A one-page portfolio for hiring managers and founders: proof first, short case studies, experience and a CV. Works on phones and laptops.
+A one-page portfolio for hiring managers and founders: short case studies, experience and a CV. Works on phones and laptops.
 
 **Live:** https://virajsangale10.github.io/
 
@@ -8,8 +8,7 @@ A one-page portfolio for hiring managers and founders: proof first, short case s
 
 Everything on the site comes from [`js/data.js`](js/data.js).
 
-- `lead` is the main case study; `projects` are the three cards and their 1-minute case studies.
-- Lines called `todo` are reminders. They only show when `window.SITE_PREVIEW` is set, never on the live site.
+- `lead` is the main case study; `projects` are the cards and their 1-minute case studies.
 - `assets/share.jpg` is the picture shown when the link is shared. Its text is part of the image, so remake it if the headline changes.
 
 ## Role versions
@@ -19,13 +18,13 @@ Everything on the site comes from [`js/data.js`](js/data.js).
 
 ## CVs
 
-Each version links its own PDF, exported from Word:
+Each version links its own PDF, printed from an HTML source:
 
 - Main site: `assets/Viraj_Sangale_CV.pdf`
 - `/p/`: `assets/Viraj_Sangale_CV_PM.pdf`
 - `/c/`: `assets/Viraj_Sangale_Founders_Office_CV.pdf`
 
-To change a CV, edit the Word file, save it as PDF and replace the file in `assets/`.
+To change a CV, edit the source, print it to PDF and replace the file in `assets/`.
 
 ## Motion
 

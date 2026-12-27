@@ -1,11 +1,10 @@
 /* ============================================================
    YOUR PROFILE — edit everything in this file.
    The whole site is generated from this data.
-   Lines called "todo" only show in the private preview, never on the live site.
    ============================================================ */
 window.PROFILE = {
   name: "Viraj Sangale",
-  title: "Founder's Office · Product & Operations",
+  title: "Founder's Office · builds business apps",
   email: "virajsangle2019@gmail.com",
   phone: "+91 7796518137",
   linkedin: "https://www.linkedin.com/in/viraj-sangale-4a5597210",
@@ -15,116 +14,96 @@ window.PROFILE = {
   resumeFile: "assets/Viraj_Sangale_CV.pdf",
 
   // First screen
-  headline: "I turn a CEO's messy problems into products people pay for.",
-  intro: "Founder's Office and product at Datachamps. I led a finance app that paying clients now use, and cut manual work by 50–60% across three internal platforms.",
+  headline: "I turn a CEO's ideas into apps people use at work.",
+  intro: "I work in the founder's office at Datachamps. The CEO sets the direction. I work out the details, build the app with AI coding tools, and keep fixing it once people use it.",
   stats: [
-    ["2", "products I led that external clients now use"],
-    ["50–60%", "less manual work across HR, training and projects"],
-    ["30%+", "higher efficiency for clients on those products"],
+    ["4", "business apps built and in use at work"],
+    ["2", "of them also used by client companies"],
+    ["2025", "the year I started working directly with the CEO"],
   ],
-  statsTodo: "Say what the 30% and 50–60% measured, with a before and after. An interviewer will ask.",
 
   // The lead case study
   lead: {
     id: "monthly-close",
     name: "Monthly Close",
-    for: "Finance app, used by paying external clients",
+    for: "Finance app, used by client companies",
     line: "GST, TDS and cash reconciliation in one app.",
     lanes: ["GST", "TDS", "Cash"],
     done: "Month closed",
     parts: [
-      ["The problem", "Finance work was eating hours. I sat with the finance team to see where those hours went."],
-      ["My role", "I led product. I wrote the PRDs, mapped the flows and edge cases, and built parts of the app in React, FastAPI and Python."],
-      ["The result", "Paying clients now use it alongside our ticketing app, with efficiency up 30% or more. I kept improving it after launch."],
+      ["The problem", "Before a company can close its books each month, someone has to match its GST, TDS and cash records and explain every difference."],
+      ["What I did", "The CEO decided what the app should do. I turned that into screens, rules and edge cases, and built it with Claude Code. I guided an intern on part of the build, and a tech advisor advised us."],
+      ["Where it is now", "Client companies use it. I have not measured the time it saves yet, so there is no percentage here. It is company work, so there is no public demo."],
     ],
-    todo: "Add two decisions you made and what you rejected, the number of clients, and a blurred or redrawn screen.",
   },
 
-  platformsTitle: "Three internal platforms, from first interview to launch",
-  platformsIntro: "Together they cut manual work across HR, training and projects by 50–60%.",
+  platformsTitle: "Three apps our own team uses",
+  platformsIntro: "Built the same way: direction from the CEO, details and build by me, changes from the people using them.",
   platforms: [
-    ["HR platform", "Leave, onboarding, offboarding and policy sign-offs, plus a chatbot that answers employees' questions from company policies."],
-    ["Learning platform", "AI-powered training with points and rewards. I set the roadmap and tracked KPIs after launch."],
-    ["Project tracking", "The app teams use to follow their projects, with features prioritized from user feedback."],
+    ["Tasks and tickets", "Work used to be spread over WhatsApp messages and task sheets. Now tasks, timesheets and approvals sit in one place. One client company uses it too."],
+    ["HR", "Leave, joining, leaving and policy sign-offs, plus a chatbot that answers questions from company policies."],
+    ["Learning", "Training with points and rewards, and AI that helps grade assignments."],
   ],
   quote: null, // e.g. { text: "…", name: "…", role: "CEO, Datachamps" }
-  quoteTodo: "Add one line from your CEO or a client, with their name and permission.",
 
   // Self-initiated products. The card shows the problem and one decision; the rest opens on click.
   projects: [
     {
       id: "upstream",
       name: "Upstream",
-      for: "For HR and payroll teams",
-      line: "Catches payroll mistakes when a raise is entered, not on payday.",
-      shot: "assets/shots/upstream.webp",
+      for: "For payroll teams",
+      line: "Catches a raise that is legal today but illegal on the day it starts.",
+      shot: "assets/shots/upstream.jpg",
       live: "https://virajsangale10.github.io/upstream/",
       code: "https://github.com/virajsangale10/upstream",
-      problem: "Payroll errors often start upstream, when a manager enters a raise or HR sets up a new hire. They get found days before payday, or after it. The people who made the entry never hear about it.",
-      role: "Self-initiated. I researched the problem, wrote the PRD and designed the screens in Figma.",
+      problem: "A manager in Germany enters a 1% raise that starts in January. It is above today's minimum wage, so it looks fine. In January the minimum goes up, and the raise is illegal on its first day.",
+      role: "My own project. I researched the rules, chose the scope and designed the screens. The code was written with Claude Code.",
       decisions: [
-        ["Check at the moment of entry", "The person making the change can still fix it, instead of payroll repairing it later."],
-        ["Alert only when a raise makes the pay gap worse", "The simpler rule flags every group over the 5% limit, even when the raise narrows the gap. False alarms teach managers to ignore alerts."],
-        ["Use the law in force on the raise's start date", "A simple check uses today's minimum wage, so it misses raises that start after the wage goes up."],
+        ["Check the law on the start date", "A check that uses today's rules misses raises that start after a change in the law."],
+        ["A pay-gap warning is a question, not a no", "My first version suggested a smaller raise. That is the wrong lesson from an equal-pay rule, so it is now the last option."],
+        ["No AI in the decision", "Pay and law need the same answer every time. Each alert links to its source."],
       ],
-      result: "In testing it caught all 32 planted errors. A simple checker missed two and raised one false alarm.",
-      honest: "Working prototype on made-up company data, with real labour rules. Not legal advice, and not yet tested on real payroll.",
+      result: "Reviewing my own work, I found that it flagged pay gaps in a 40-person office, though the EU rule starts at 100 people. My test had the same mistake, so it had passed. Both are fixed.",
+      honest: "Working demo with made-up people and published laws. It covers pay rules in 20 countries, or a law you upload. No payroll team has tested it yet. Not legal advice.",
     },
     {
       id: "creditdesk",
       name: "CreditDesk",
       for: "For companies that sell AI credits",
-      line: "Reprices AI credits without shocking customers.",
-      shot: "assets/shots/creditdesk.webp",
+      line: "Shows who a price change hurts before it ships.",
+      shot: "assets/shots/creditdesk.jpg",
       live: "https://virajsangale10.github.io/creditdesk/",
       code: "https://github.com/virajsangale10/creditdesk",
-      problem: "AI companies sell credits, but the cost of running AI keeps changing. A price that made money in August can lose money by November. When teams finally raise it, customers get a bill they didn't expect.",
-      role: "Self-initiated. I wrote the PRD and the pricing rules.",
+      problem: "AI companies sell credits, but the cost of running AI keeps changing. When a team corrects its prices, some customers see a sudden jump in their bill.",
+      role: "My own project. I set the pricing rules and designed the screens. The code was written with Claude Code.",
       decisions: [
-        ["Offer a cheaper route next to every price rise", "In the demo, a price rise alone needs 50% more credits. Sending short queries to a cheaper model cuts that to 33%."],
-        ["Show who gets hurt before anyone approves", "The team sees which customers would pay over 20% more, and can phase the change in."],
-        ["Rules decide, AI only explains", "AI never changes a live price. A person approves every change."],
+        ["Never recommend a bill shock", "My first version suggested bills 2.5 to 9 times larger for 24 loss-making customers. A cheaper AI model for one task stops the loss for 23 of them, with the same bill."],
+        ["Say when no fix is safe", "For the last customer every option hurts, so the app says to talk to them."],
+        ["Accept a missed target", "The gentler choice leaves 84% of revenue above the margin floor. I had aimed for 95%."],
       ],
-      result: "In the demo, a phased rollout takes customers with a shock bill from 22 to 0 at the same new price.",
-      honest: "Working prototype on 300 made-up accounts. It assumes nobody leaves after a price change, so real results would differ.",
-    },
-    {
-      id: "batchlens",
-      name: "BatchLens",
-      for: "For pharma quality teams",
-      line: "Shows reviewers only what went wrong in a batch, and why.",
-      shot: "assets/shots/batchlens.webp",
-      live: "https://virajsangale10.github.io/batchlens/",
-      code: "https://github.com/virajsangale10/batchlens",
-      problem: "A quality reviewer reads 300+ entries before releasing one batch of medicine, then checks several other systems to investigate anything odd.",
-      role: "Self-initiated. I wrote the PRD and designed the review flow.",
-      decisions: [
-        ["Show only the exceptions", "In the demo, 4 of 42 entries need a person. The other 38 passed the rules."],
-        ["Follow each cause to other batches", "One overdue temperature probe also affects a batch that has already been released."],
-        ["A named person always signs", "The assistant proposes. It never releases a batch, and every step goes into an audit trail."],
-      ],
-      result: "In the demo, four exceptions lead to three other affected batches that a single-batch review could miss.",
-      honest: "Prototype on made-up data. The rules and data checks are real, but the assistant's investigation in the demo is scripted.",
+      result: "In the demo, rolling out a new price in steps takes sudden jumps of more than 20% from 22 customers to 0. They still end up paying 38–48% more, and the app shows that.",
+      honest: "Working demo with 300 made-up customers. It assumes nobody leaves after a price rise. No pricing team has tested it yet.",
     },
   ],
 
   experience: [
     {
-      role: "Founder's Office / Product Owner",
+      role: "Founder's Office / Junior Platform Engineer",
       org: "Datachamps Pvt Ltd, Nashik",
       period: "Jan 2025 – Present",
       points: [
-        "Started as a direct extension of the CEO and grew into owning product, operations and strategy work.",
-        "Led ISO compliance end to end.",
-        "Wrote SOPs that turned the CEO's vision into systems that don't depend on one person.",
-        "Guide a junior team member, and make trade-off calls across engineering, finance and operations.",
+        "Built four business apps from the CEO's direction. Two are also used by client companies.",
+        "Set the apps up for clients, and changed them from user feedback after each release.",
+        "Handled data, documents, evidence and incident reports for two management system certifications (ISMS and AIMS).",
+        "Ran the company's AIMA event in Nashik, from planning and content to visitors on the day.",
+        "Guide an intern who builds parts of the apps.",
       ],
     },
     {
       role: "Founding Member",
       org: "OG Foods, Nashik",
       period: "Jun – Sep 2024",
-      points: ["Co-founded a street food startup. Led go-to-market, brand positioning and vendor acquisition from zero."],
+      points: ["Co-founded a street food startup. Handled launch, branding and finding vendors."],
     },
     {
       role: "Research Intern",
@@ -133,12 +112,11 @@ window.PROFILE = {
       points: ["Researched solar farming and renewable energy markets for a TCS-incubated startup, and contributed to its business model and investor documents."],
     },
   ],
-  experienceTodo: "Your old site said \"Junior Platform Engineer\". This uses the title on all three CVs. Confirm it's the one your employer would give.",
   education: [
     ["B.E. Mechanical Engineering", "MVP's KBTCOE, Nashik", "2024"],
     ["Diploma in Mechanical Engineering, 91.95%", "K K Wagh Polytechnic, Nashik", "2021"],
   ],
-  skills: ["PRDs", "User research", "Roadmapping", "Go-to-market", "SOPs", "Figma", "SQL", "Python", "FastAPI", "React", "TypeScript", "RAG / LLM apps"],
+  skills: ["Requirements and PRDs", "User feedback", "Figma", "Building with Claude Code", "SQL", "Python", "FastAPI", "React", "RAG chatbots", "SOPs and process", "Events"],
 
   beyondTitle: "I organize people outside work too",
   beyond: [
@@ -148,24 +126,23 @@ window.PROFILE = {
   ],
 
   contactTitle: "Let's talk",
-  contactIntro: "I'm looking for Founder's Office, Chief of Staff and product roles. Based in Nashik, Maharashtra.",
-  contactTodo: "Add your notice period, and whether you'd relocate or work remotely.",
+  contactIntro: "I'm looking for Founder's Office, Chief of Staff and Associate Product Manager roles. Based in Nashik, Maharashtra.",
 
   // Two extra versions, for sending to specific roles:
   //   /p/  → product roles      /c/  → Founder's Office / Chief of Staff roles
   // Anything not set here comes from the main data above.
   versions: {
     pm: {
-      title: "Product Owner · 0-to-1 B2B products",
-      headline: "I take B2B products from first user interview to paying clients.",
-      intro: "Product owner at Datachamps. I led a finance app that external clients now pay for, launched three internal platforms, and build MVPs myself in React and FastAPI.",
-      contactIntro: "I'm looking for product roles, especially 0-to-1 work. Based in Nashik, Maharashtra.",
+      title: "Associate Product Manager roles · B2B software",
+      headline: "I build B2B apps, put them in front of users and fix what's wrong.",
+      intro: "At Datachamps I turn the CEO's direction into requirements, screens and working apps. Client companies use two of them. I build with AI coding tools, so I can test an idea quickly.",
+      contactIntro: "I'm looking for Associate Product Manager and product roles in B2B software. Based in Nashik, Maharashtra.",
       resumeFile: "assets/Viraj_Sangale_CV_PM.pdf",
     },
     cos: {
-      title: "Founder's Office · Strategy & Operations",
-      headline: "I turn a CEO's priorities into plans, systems and shipped products.",
-      intro: "Two years working directly with the CEO at Datachamps. I led a finance app that paying clients now use, ran ISO compliance end to end, and cut manual work by 50–60%.",
+      title: "Founder's Office · Chief of Staff roles",
+      headline: "I take work off a founder's plate and finish it.",
+      intro: "At Datachamps I work directly with the CEO: business apps, client setup, certification work and events. Client companies use two of the apps I built.",
       contactIntro: "I'm looking for Founder's Office and Chief of Staff roles. Based in Nashik, Maharashtra.",
       resumeFile: "assets/Viraj_Sangale_Founders_Office_CV.pdf",
     },

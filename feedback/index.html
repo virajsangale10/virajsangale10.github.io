@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Tell Viraj Sangale what is wrong, missing or useful in a portfolio project. Takes about 2 minutes.">
+<title>Feedback · Viraj Sangale</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20">
+<link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+  <header class="top"><div class="wrap"><a class="logo" href="../">Viraj Sangale</a><a class="btn small" id="demo" href="#" target="_blank" rel="noopener">Open the demo</a></div></header>
+  <main class="wrap">
+    <h1>What did I get wrong?</h1>
+    <p class="sub" id="lead"></p>
+
+    <form id="f">
+      <fieldset>
+        <legend>Which project?</legend>
+        <div class="pick" id="projects"></div>
+      </fieldset>
+      <fieldset>
+        <legend>How do you want to answer?</legend>
+        <div class="pick">
+          <label><input type="radio" name="mode" value="quick" checked>3 quick questions</label>
+          <label><input type="radio" name="mode" value="open">Just write</label>
+        </div>
+      </fieldset>
+      <div id="quick"></div>
+      <div>
+        <label class="q" for="words" id="wordsq"></label>
+        <p class="hint">Blunt is good. One line is fine.</p>
+        <textarea id="words"></textarea>
+      </div>
+      <div>
+        <p class="q">Who are you? (optional)</p>
+        <div class="two">
+          <input type="text" id="name" placeholder="Name" aria-label="Name" autocomplete="name">
+          <input type="text" id="org" placeholder="Role and company" aria-label="Role and company">
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="talk"><span>I am open to a 15-minute call about this.</span></label>
+      <div>
+        <div class="cta">
+          <button class="btn primary" type="submit">Send by email</button>
+          <button class="btn" type="button" id="copy">Copy my answers</button>
+        </div>
+        <p id="said" class="hint" role="status">This opens your own email app with the answers filled in. This page does not save anything.</p>
+      </div>
+    </form>
+  </main>
+  <script src="../js/data.js?v=20"></script>
+  <script src="feedback.js"></script>
+</body>
+</html>

@@ -8,7 +8,6 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const file = u => esc(/^(https?|data):/.test(u) ? u : ROOT + u);
   const out = 'target="_blank" rel="noopener"';
-  const todo = t => (window.SITE_PREVIEW && t ? `<p class="todo"><b>Only in this preview:</b> ${esc(t)}</p>` : '');
 
   $('#cv').href = ROOT + P.resumeFile;
 
@@ -23,8 +22,7 @@
       </div>
     </div>
     <img class="photo" src="${file(P.photo)}" alt="${esc(P.name)} running along a city street" width="1591" height="1063">
-    <dl class="stats">${P.stats.map(([n, t]) => `<div><dt>${esc(n)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>
-    ${todo(P.statsTodo)}`;
+    <dl class="stats">${P.stats.map(([n, t]) => `<div><dt>${esc(n)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>`;
 
   const L = P.lead;
   $('#lead').innerHTML = `
@@ -42,14 +40,13 @@
         <figcaption>An illustration, not a product screen</figcaption>
       </figure>
     </div>
-    <div class="cols">${L.parts.map(([h, t]) => `<div><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join('')}</div>
-    ${todo(L.todo)}`;
+    <div class="cols">${L.parts.map(([h, t]) => `<div><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join('')}</div>`;
 
   $('#platforms').innerHTML = `
     <h3>${esc(P.platformsTitle)}</h3>
     <p class="sub">${esc(P.platformsIntro)}</p>
     <div class="cols">${P.platforms.map(([h, t]) => `<div><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join('')}</div>
-    ${P.quote ? `<blockquote><p>“${esc(P.quote.text)}”</p><cite>${esc(P.quote.name)}, ${esc(P.quote.role)}</cite></blockquote>` : todo(P.quoteTodo)}`;
+    ${P.quote ? `<blockquote><p>“${esc(P.quote.text)}”</p><cite>${esc(P.quote.name)}, ${esc(P.quote.role)}</cite></blockquote>` : ''}`;
 
   $('#projects').innerHTML = P.projects.map(p => `
     <article class="card">
@@ -71,15 +68,13 @@
       <ul>${e.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     </article>`).join('') + P.education.map(([d, s, y]) => `
     <article class="job edu"><p class="when">${esc(y)}</p><div><h3>${esc(d)}</h3><p class="org">${esc(s)}</p></div></article>`).join('') + `
-    <article class="job edu"><p class="when">Tools and skills</p><p>${P.skills.map(esc).join(', ')}</p></article>
-    ${todo(P.experienceTodo)}`;
+    <article class="job edu"><p class="when">Tools and skills</p><p>${P.skills.map(esc).join(', ')}</p></article>`;
 
   $('#beyond-title').textContent = P.beyondTitle;
   $('#beyond-list').innerHTML = P.beyond.map(([n, h, t]) => `<div><p class="big">${esc(n)}</p><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('');
 
   $('#contact-title').textContent = P.contactTitle;
   $('#contact-intro').textContent = P.contactIntro;
-  $('#contact-todo').innerHTML = todo(P.contactTodo);
   $('#contact-list').innerHTML = [
     ['Email', 'mailto:' + P.email, P.email],
     ['Phone', 'tel:' + P.phone.replace(/\s/g, ''), P.phone],
